@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay làm việc với AI Agent Qoder cho đội ngũ nhà giáo · Sổ tay Qoder</title>
+<meta name="description" content="Sổ tay làm việc với AI Agent Qoder cho đội ngũ nhà giáo">
+<meta name="theme-color" content="#241c57">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body class="page-index">
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+  <div class="bar wrap">
+    <a class="brand" href="index.html"><span class="mark">QD</span>
+      <span>Sổ tay Qoder<b>cho nhà giáo</b></span></a>
+    <div class="tools">
+      <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Tìm</span><kbd>Ctrl K</kbd></button>
+      <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+    </div>
+  </div>
+  <nav class="mainnav" id="mainnav"><a href="index.html" aria-current="page">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="phu-luc.html">Phụ lục</a><a href="thu-vien-cau-lenh.html">Thư viện câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+  <div class="search-box wrap">
+    <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: Plan, Repo Wiki, SKILL.md…" autocomplete="off">
+    <div class="search-results" id="search-results"></div>
+    <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+  </div>
+</div>
+<main id="main">
+
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Sổ tay hướng dẫn chuyên sâu</p>
+<h1>Làm việc với AI Agent Qoder</h1>
+<p class="lead">Tám chương dành cho nhà giáo muốn chuyển từ việc "hỏi chatbot" sang "giao việc cho một agent tự hành" trên Qoder: hiểu vòng lặp agent, chọn model tier theo hệ số credits, duyệt kế hoạch rồi duyệt diff, biến quy trình của tổ thành Skill, dựng hàng rào quyền hạn cho dữ liệu lớp, tự động hóa bằng CLI và Automation, và làm tám hoạt động tạo sản phẩm hướng dẫn từng bước.</p>
+<div class="facts"><span class="fact"><b>8</b> chương</span>
+<span class="fact"><b>118</b> câu lệnh mẫu</span>
+<span class="fact"><b>5</b> bề mặt: Desktop, IDE, CLI, Sites, SDK</span>
+<span class="fact"><b>93</b> hộp lưu ý, mẹo, giới hạn</span>
+<span class="fact"><b>98</b> bảng tra cứu</span></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Bắt đầu từ đâu</h2>
+<p>Chọn đường đi theo việc thầy cô định làm hôm nay, không theo thứ tự chương.</p>
+<div class="start-grid"><div class="start"><h3>Tôi chưa từng dùng agent</h3><p>Chương 1 giải thích vòng lặp năm bước, Ask khác Agent ở đâu, ngữ cảnh và credits là gì. Đọc xong thì mở app làm ngay bài thực hành ở Chương 8.</p><a href="chuong-1.html">Vào Chương 1 →</a></div><div class="start"><h3>Tôi muốn thấy từng nút trên màn hình</h3><p>Chương 2 mô tả giao diện Qoder Desktop: Coding với General, danh sách task, My Attention, Knowledge Base, Extensions và dải lệnh dưới ô nhập — để không có nút nào là ẩn.</p><a href="chuong-2.html">Vào Chương 2 →</a></div><div class="start"><h3>Tôi cần giao việc có dữ liệu học sinh</h3><p>Chương 5 đặt ba mức quyền hạn, cách đọc hộp thoại phê duyệt, sandbox terminal và quy trình ẩn danh hóa bảng điểm trước khi đưa vào ngữ cảnh.</p><a href="chuong-5.html">Vào Chương 5 →</a></div><div class="start"><h3>Tôi muốn Word, Excel, PowerPoint tự soạn</h3><p>Hoạt động 8.1 đến 8.3 hướng dẫn dùng Office plugin để sinh giáo án, bảng theo dõi và bài giảng, kèm tệp mẫu tải về mở được ngay.</p><a href="chuong-8.html">Vào Chương 8 →</a></div><div class="start"><h3>Tôi có một việc thật cần giao</h3><p>Chương 7 trình bày bảy kịch bản trọn vẹn: giáo án, bảng điểm, slide, website môn học bằng Sites, học liệu số, kho tri thức bằng Repo Wiki, quy trình tổ bộ môn.</p><a href="chuong-7.html">Vào Chương 7 →</a></div><div class="start"><h3>Tôi cần người chỉ từng bước để làm ngay hôm nay</h3><p>Chương 8 là tám hoạt động tạo sản phẩm: mỗi hoạt động có tệp đầu vào phải chuẩn bị, sáu bước thao tác, kết quả mẫu, tiêu chí nghiệm thu và bảng chữa lỗi.</p><a href="chuong-8.html">Vào Chương 8 →</a></div></div></div></section>
+<section class="band alt"><div class="wrap">
+<h2>8 chương của sổ tay</h2>
+<p>Mạch nội dung đi từ cơ chế bên trong, ra giao diện, tới quy trình làm việc, tùy biến, an toàn, tự động hóa, các kịch bản nghề nghiệp đã làm trọn vẹn, và cuối cùng là thực hành từng bước cho tám sản phẩm thật.</p>
+<div class="ch-grid"><a class="ch-card" href="chuong-1.html"><span class="ghost">01</span><p class="num">Chương 01</p><h3>Nền tảng: cách Qoder làm việc</h3><p>Hiểu năm cơ chế bên dưới mọi thao tác — vòng lặp task, ngữ cảnh, Credits, bộ model tier và hệ thống kiểm chứng — để dùng Qoder mà không phải đoán.</p><p class="secs">1.1 Agent khác chatbot ở điểm nào · 1.2 Vòng lặp sáu bước của một task · 1.3 Coding, General, và môi trường thực thi · 1.4 Plan và Goal: hai cách giao</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>9 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-2.html"><span class="ghost">02</span><p class="num">Chương 02</p><h3>Giao diện Qoder Desktop: nơi thầy cô ra lệnh</h3><p>Màn hình chính, Coding với General, New Task, Workspaces, My Attention, Knowledge Base, Extensions và dải lệnh dưới ô nhập.</p><p class="secs">2.1 Màn hình chính: các vùng và chức năng · 2.2 Coding và General: cùng agent, khác… · 2.3 Ô nhập task: dải control đọc từ trái… · 2.4 Ngữ cảnh: @, /,</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>9 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-3.html"><span class="ghost">03</span><p class="num">Chương 03</p><h3>Vòng làm việc chuẩn: kế hoạch, giao việc, kiểm chứng, duyệt diff</h3><p>Quy trình năm bước cho một việc thật: giao task, bật Plan, duyệt kế hoạch, theo dõi trạng thái tệp, duyệt diff và hoàn nguyên.</p><p class="secs">3.1 Vòng năm bước cho một việc thật · 3.2 Bật Plan và duyệt kế hoạch · 3.3 Goal: giao trạng thái cuối có thể kiểm… · 3.4 Bổ sung yêu cầu khi task đang</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>5 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-4.html"><span class="ghost">04</span><p class="num">Chương 04</p><h3>Tùy biến agent cho nghiệp vụ giảng dạy</h3><p>Rules, skills SKILL.md, plugin, connector và MCP, subagent với agent team, hooks, commands, memory, automation.</p><p class="secs">4.1 Ba tầng tùy biến: rule, skill, người… · 4.2 Rules và AGENTS.md: quy tắc thường trực · 4.3 Skills: quy trình đóng gói trong… · 4.4 Custom agents và</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>9 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-5.html"><span class="ghost">05</span><p class="num">Chương 05</p><h3>Quyền hạn, an toàn và dữ liệu của lớp học</h3><p>Ba mức quyền hạn, hộp thoại phê duyệt, sandbox, dữ liệu lớp đi đâu, ẩn danh hóa bảng điểm và checklist máy trực giảng đường.</p><p class="secs">5.1 Ba mức Access permissions · 5.2 Hộp thoại phê duyệt: đọc gì trước khi… · 5.3 Phạm vi tệp: thư mục tin cậy và ranh… · 5.4 Sandbox và đường đi của d</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>9 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-6.html"><span class="ghost">06</span><p class="num">Chương 06</p><h3>Tự động hóa: CLI, headless, SSH, Cloud Agents và SDK</h3><p>qoder trong terminal, Plan First Then Execute, headless cho script, WSL và SSH, Cloud Mode, Agent SDK, Sites và Repo Wiki bằng lệnh.</p><p class="secs">6.1 Bốn bậc tự động hóa · 6.2 Qoder CLI: cài, mở phiên, dùng phím thật · 6.3 Headless cho script: một lệnh, một kết… · 6.4 Repo Wiki, Sites, Command v</p><p class="ch-tags"><span>2 câu lệnh mẫu</span><span>8 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-7.html"><span class="ghost">07</span><p class="num">Chương 07</p><h3>Kịch bản nhà giáo: bảy việc làm thật từ đầu đến cuối</h3><p>Bảy kịch bản đã bày sẵn: giáo án Word, bảng điểm Excel, bài giảng PowerPoint, website môn học, học liệu số, kho tri thức, quy trình tổ bộ môn.</p><p class="secs">7.1 Soạn nguyên bộ giáo án một chương theo… · 7.2 Bảng theo dõi tiến độ lớp bằng Excel · 7.3 Bài giảng PowerPoint từ đề cương và ảnh… · 7.4 Website mô</p><p class="ch-tags"><span>3 câu lệnh mẫu</span><span>7 bảng tra cứu</span><span class="go">Đọc chương</span></p></a><a class="ch-card" href="chuong-8.html"><span class="ghost">08</span><p class="num">Chương 08</p><h3>Thực hành tạo sản phẩm: tám hoạt động hướng dẫn từng bước</h3><p>Tám hoạt động làm ngay: thời lượng, tệp đầu vào, sáu bước kèm điểm kiểm tra, kết quả mẫu, tiêu chí đạt, cách chữa lỗi.</p><p class="secs">8.1 Soạn giáo án Word theo Công văn… · 8.2 Bảng theo dõi tiến độ lớp bằng Excel… · 8.3 Bộ slide bài giảng PowerPoint 8 trang… · 8.4 Trang môn học dựng</p><p class="ch-tags"><span>22 câu lệnh mẫu</span><span>25 bảng tra cứu</span><span class="go">Đọc chương</span></p></a></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Dùng tài liệu này hiệu quả</h2>
+<div class="start-grid"><div class="start"><h3>Tìm nhanh</h3><p>Nhấn <kbd>Ctrl</kbd>+<kbd>K</kbd> để tìm trong toàn bộ tám chương và phụ lục, kể cả nội dung nằm trong bảng và hộp câu lệnh.</p></div><div class="start"><h3>Sao chép câu lệnh</h3><p>Trang <a href="thu-vien-cau-lenh.html">Thư viện câu lệnh</a> tập hợp câu lệnh mẫu theo chương, có nút sao chép để dán thẳng vào ô nhập task.</p></div><div class="start"><h3>Tra phím tắt &amp; đường dẫn</h3><p><a href="phu-luc.html">Phụ lục</a> gom phím tắt, các tệp cấu hình (<code>AGENTS.md</code>, <code>.qoder/rules</code>, <code>.qoder/specs</code>), thuật ngữ và danh mục nguồn chính thức.</p></div></div>
+<p class="ch-lead" style="margin-top:26px">Nguyên tắc xuyên suốt: agent làm được nhiều việc, nhưng người quyết định vẫn là thầy cô — duyệt <em>kế hoạch</em> trước khi nó sửa, duyệt <em>diff</em> trước khi chấp nhận, và kiểm chứng bằng mắt mọi sản phẩm đưa vào lớp học.</p>
+</div></section>
+<section class="band alt" id="ban-quyen"><div class="wrap">
+<h2>Nguồn tài liệu &amp; ghi nhận</h2>
+<div class="rights">
+<p><span>Nguồn chính thức</span>Tài liệu hướng dẫn Qoder tại <code>docs.qoder.com</code> — các trang Qoder Desktop, Qoder IDE, CLI, Extensions, Sites và Release Notes được dùng để đối chiếu tên giao diện, tính năng và đường dẫn cấu hình.</p>
+<p><span>Quan sát trực tiếp</span>Toàn bộ mô tả giao diện, phím tắt và hành vi viết theo bản <strong>Qoder Desktop trên macOS</strong> mà tác giả cài và dùng trong thời gian biên soạn, đối chiếu chéo với tài liệu chính thức.</p>
+<p><span>Người biên soạn</span>Tác giả tự biên soạn, sắp xếp lại theo logic công việc của nhà giáo; đây không phải ấn bản do nhà phát hành Qoder bảo trợ.</p>
+</div>
+<p class="ch-lead">Qoder và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng. Trong sổ tay này chúng chỉ được nhắc tới nhằm nhận diện tính năng.</p>
+<p class="ch-lead">Nội dung sổ tay được biên soạn cho mục đích bồi dưỡng và tự học trong cơ sở giáo dục. Thầy cô
+được tự do sao chép, chỉnh sửa và chia sẻ lại cho đồng nghiệp trong phạm vi nội bộ, với điều kiện ghi rõ nguồn
+biên soạn và không dùng cho mục đích thương mại. Danh mục câu hỏi, đề thi và học liệu tạo ra bằng Qoder
+thuộc quyền quyết định của thầy cô theo quy chế của cơ sở giáo dục.</p>
+<p class="ch-lead">Chính sách dữ liệu, định mức credits và danh mục mô hình của Qoder có thể thay đổi theo thời gian. Số liệu trong sổ tay phản ánh thời điểm biên soạn <strong>12/2026</strong>; khi gặp khác biệt, hãy theo tài liệu chính thức của Qoder.</p>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p><strong>Sổ tay Qoder</strong> — hướng dẫn thực hành làm việc với AI Agent Qoder,
+  dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+  <p class="foot-note">Qoder là sản phẩm của bên thứ ba; tên giao diện, mô hình và tính năng được nhắc tới
+  chỉ nhằm nhận diện. Đây là tài liệu độc lập, không phải ấn bản chính thức.
+  <a href="index.html#ban-quyen">Nguồn tài liệu &amp; ghi nhận</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

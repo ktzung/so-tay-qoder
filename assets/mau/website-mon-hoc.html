@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Bản mẫu website môn học Toán 8 — chủ đề Lăng trụ đứng và hình chóp tam giác đều, chạy hoàn toàn ngoại tuyến.">
+<title>Toán 8 · Lăng trụ đứng — Hình chóp tam giác đều</title>
+<style>
+/* ============ Bien ============ */
+:root{
+  --bg:#eef1f5;
+  --surface:#ffffff;
+  --surface-2:#f7f9fb;
+  --ink:#1b2532;
+  --ink-soft:#42526b;
+  --brand:#14539a;
+  --brand-deep:#0e3b70;
+  --brand-soft:#e6eff9;
+  --line:#c9d3e0;
+  --ok:#1b6b3a;
+  --ok-soft:#e7f4ec;
+  --bad:#a12222;
+  --bad-soft:#fbeceb;
+  --warn:#8a5a00;
+  --warn-soft:#fdf3e0;
+  --focus:#b45309;
+  --radius:12px;
+  --font:-apple-system,"Times New Roman","Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+/* ============ Ket noi ============ */
+a{color:var(--brand-deep)}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--brand-deep);
+  padding:.6em 1em;border:2px solid var(--brand);border-radius:0 0 8px 0;z-index:50;
+}
+.skip:focus{left:.5em;top:.5em}
+button,summary,input,select{font-family:inherit;font-size:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* ============ Dau trang ============ */
+.masthead{
+  background-color:var(--brand-deep);
+  background-image:linear-gradient(180deg,var(--brand-deep),var(--brand));
+  color:#fff;padding:14px 16px;
+}
+.masthead .wrap{max-width:1180px;margin:0 auto}
+.masthead h1{margin:0;font-size:1.28rem;line-height:1.3;letter-spacing:.1px}
+.masthead p{margin:.35em 0 0;font-size:.9rem;color:#dce8f6}
+.badges{margin-top:.6em;display:flex;flex-wrap:wrap;gap:6px}
+.badge{
+  font-size:.76rem;padding:.2em .6em;border-radius:999px;
+  background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)
+}
+/* ============ Vo + dieu huong ============ */
+.shell{max-width:1180px;margin:0 auto;padding:14px;display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:900px){ .shell{grid-template-columns:212px minmax(0,1fr);align-items:start} }
+.nav{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px;
+}
+@media (min-width:900px){ .nav{position:sticky;top:12px} }
+.nav h2{margin:.2em .4em .5em;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.tablist{display:flex;flex-wrap:wrap;gap:6px}
+@media (min-width:900px){ .tablist{flex-direction:column;flex-wrap:nowrap} }
+.tab{
+  flex:1 1 auto;text-align:left;display:flex;gap:8px;align-items:center;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
+  border-radius:9px;padding:.55em .7em;cursor:pointer;font-size:.93rem;line-height:1.3;
+}
+.tab:hover{background:var(--brand-soft);border-color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand-deep);color:#fff;font-weight:600}
+.tab .num{
+  flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;
+  font-size:.76rem;background:var(--brand-soft);color:var(--brand-deep);font-weight:700
+}
+.tab[aria-selected="true"] .num{background:#fff;color:var(--brand-deep)}
+.navnote{margin:.7em .4em 0;font-size:.78rem;color:var(--ink-soft)}
+/* ============ Khu noi dung ============ */
+.main{min-width:0}
+.view{display:none}
+.view[data-active="true"]{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .view[data-active="true"]{animation:none} }
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:14px;min-width:0;
+}
+.card > h2{margin:0 0 .2em;font-size:1.16rem;color:var(--brand-deep)}
+.card > h3{margin:1.1em 0 .4em;font-size:1.02rem;color:var(--brand-deep)}
+.card h4{margin:.9em 0 .35em;font-size:.96rem;color:var(--ink)}
+.lead{margin:.15em 0 0;color:var(--ink-soft);font-size:.93rem}
+.grid2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){ .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+ul.tight,ol.tight{margin:.35em 0 .35em 1.15em;padding:0}
+ul.tight li,ol.tight li{margin:.22em 0}
+.note{
+  background:var(--brand-soft);border-left:4px solid var(--brand);padding:.6em .8em;
+  border-radius:0 8px 8px 0;font-size:.9rem;color:var(--ink)
+}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);padding:.6em .8em;border-radius:0 8px 8px 0;font-size:.9rem}
+/* ============ Bang ============ */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:.5em}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem;background:var(--surface)}
+caption{caption-side:top;text-align:left;font-weight:600;padding:.6em .7em;font-size:.9rem;color:var(--brand-deep)}
+th,td{border-bottom:1px solid var(--line);padding:.5em .6em;text-align:left;vertical-align:top}
+thead th{background:var(--brand-deep);color:#fff;font-weight:600;border-bottom:0;white-space:nowrap}
+tbody tr:nth-child(even) td{background:var(--surface-2)}
+td.c,th.c{text-align:center}
+/* ============ Cong thuc ============ */
+.fml{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.35em;
+  font-family:"Times New Roman",Georgia,serif;font-size:1.12rem;
+  background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;
+  padding:.55em .7em;margin:.5em 0
+}
+.fml i{font-style:italic}
+.fml .frac{display:inline-flex;flex-direction:column;text-align:center;line-height:1.05;vertical-align:middle;font-size:.92em}
+.fml .frac .n{border-bottom:2px solid currentColor;padding:0 .28em}
+.fml .frac .d{padding:0 .28em}
+.fml .lbl{font-family:var(--font);font-size:.74rem;color:var(--ink-soft);font-style:normal}
+sub,sup{font-size:.74em}
+.sqrt{border-top:2px solid currentColor;padding:0 .18em;margin-left:-.1em}
+/* ============ The bai giang ============ */
+.lessonbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.7em}
+.chip{
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:999px;padding:.35em .8em;font-size:.86rem;cursor:pointer
+}
+.chip:hover{border-color:var(--brand);background:var(--brand-soft)}
+.chip[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand-deep);font-weight:600}
+.lesson{display:none}
+.lesson[data-active="true"]{display:block}
+.steps{margin:.4em 0 0;padding-left:1.5em}
+.steps li{margin:.3em 0}
+.steps .why{color:var(--ink-soft);font-size:.88rem}
+.worked{border:1px solid var(--line);border-radius:10px;padding:.65em .8em;background:var(--surface-2);margin-top:.6em}
+.worked > b{color:var(--brand-deep)}
+/* ============ Luyen tap ============ */
+.q{border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px;background:var(--surface)}
+.qhead{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qtag{font-size:.74rem;background:var(--brand-soft);color:var(--brand-deep);border-radius:999px;padding:.15em .6em;font-weight:600}
+.qstem{font-weight:600;margin:.35em 0 .6em}
+.opts{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){ .opts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.opt{
+  text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;
+  padding:.5em .7em;cursor:pointer;display:flex;gap:.5em;align-items:flex-start;line-height:1.4
+}
+.opt:hover:not([disabled]){border-color:var(--brand);background:var(--brand-soft)}
+.opt .key{font-weight:700;color:var(--brand-deep);flex:0 0 auto}
+.opt[disabled]{cursor:default;opacity:1}
+.opt.is-right{background:var(--ok-soft);border-color:var(--ok);color:#123}
+.opt.is-wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.is-right .key{color:var(--ok)}
+.opt.is-wrong .key{color:var(--bad)}
+.fb{margin-top:.6em;font-size:.9rem;border-radius:9px;padding:.55em .7em;display:none}
+.fb[data-show="true"]{display:block}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb b{display:block;margin-bottom:.15em}
+.results{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){ .results{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.stat{border:1px solid var(--line);border-radius:11px;padding:.7em;background:var(--surface-2)}
+.stat .big{font-size:1.5rem;font-weight:700;color:var(--brand-deep);line-height:1.1}
+.stat .cap{font-size:.82rem;color:var(--ink-soft)}
+/* ============ Kho de ============ */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0 .9em}
+.paper{border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:12px;background:var(--surface)}
+.paper.is-hidden{display:none}
+.paper h4{margin:0 0 .2em;font-size:1rem;color:var(--brand-deep)}
+.paper .meta{font-size:.85rem;color:var(--ink-soft);margin-bottom:.5em}
+table.matrix{min-width:0;font-size:.86rem}
+table.matrix thead th{background:var(--brand);white-space:normal}
+.emptymsg{display:none;padding:.8em;border:1px dashed var(--line);border-radius:10px;color:var(--ink-soft);font-size:.9rem}
+/* ============ Tien do ============ */
+.bar{height:16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar > i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+@media (prefers-reduced-motion:reduce){ .bar > i{transition:none} }
+.barlab{font-size:.9rem;margin-top:.35em;color:var(--ink-soft)}
+.barlab b{color:var(--brand-deep);font-size:1.05rem}
+.lessons-pick{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);margin-top:.7em}
+@media (min-width:640px){ .lessons-pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.pick{
+  display:flex;gap:.55em;align-items:flex-start;border:1px solid var(--line);border-radius:9px;
+  padding:.5em .65em;background:var(--surface-2);cursor:pointer;font-size:.9rem
+}
+.pick:hover{border-color:var(--brand);background:var(--brand-soft)}
+.pick input{width:1.15em;height:1.15em;margin:.15em 0 0;flex:0 0 auto;accent-color:var(--brand)}
+.pick.done{background:var(--ok-soft);border-color:var(--ok)}
+.rowbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:.8em}
+.btn{
+  border:1px solid var(--brand-deep);background:var(--brand);color:#fff;border-radius:9px;
+  padding:.5em .9em;cursor:pointer;font-size:.9rem;font-weight:600
+}
+.btn:hover{background:var(--brand-deep)}
+.btn.ghost{background:var(--surface);color:var(--brand-deep);border-color:var(--line)}
+.btn.ghost:hover{background:var(--brand-soft);border-color:var(--brand)}
+/* ============ Hinh ve ============ */
+.fig{border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--surface-2)}
+.fig figcaption{font-size:.85rem;color:var(--ink-soft);margin-top:.4em}
+.fig svg{display:block;width:100%;height:auto;max-width:430px;margin:0 auto}
+.slidewrap{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;font-size:.9rem}
+.slidewrap input[type=range]{flex:1 1 180px;min-width:150px;accent-color:var(--brand)}
+canvas{display:block;width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:9px}
+.readout{font-size:.9rem;color:var(--ink);margin-top:.5em}
+.readout b{color:var(--brand-deep)}
+/* ============ Chan trang ============ */
+.footer{
+  border-top:1px solid var(--line);background:var(--surface);margin-top:6px;padding:16px;
+  font-size:.86rem;color:var(--ink-soft)
+}
+.footer .wrap{max-width:1180px;margin:0 auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#khung-chinh">Bỏ qua đến nội dung chính</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1>Toán 8 · Lăng trụ đứng — Hình chóp tam giác đều</h1>
+    <p>Website môn học — bản mẫu dựng bằng Qoder Sites, chạy hoàn toàn ngoại tuyến.</p>
+    <div class="badges">
+      <span class="badge">8 tiết</span>
+      <span class="badge">3 bài giảng</span>
+      <span class="badge">6 câu luyện tập</span>
+      <span class="badge">4 đề trong kho</span>
+      <span class="badge">Không cần mạng</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="nav" aria-label="Điều hướng khu vực của website môn học">
+    <h2>Khu vực</h2>
+    <div class="tablist" role="tablist" aria-orientation="vertical" id="tablist">
+      <button class="tab" type="button" role="tab" id="tab-1" data-view="v1" aria-controls="v1" aria-selected="true"><span class="num">1</span><span>Tổng quan môn học</span></button>
+      <button class="tab" type="button" role="tab" id="tab-2" data-view="v2" aria-controls="v2" aria-selected="false" tabindex="-1"><span class="num">2</span><span>Bài giảng</span></button>
+      <button class="tab" type="button" role="tab" id="tab-3" data-view="v3" aria-controls="v3" aria-selected="false" tabindex="-1"><span class="num">3</span><span>Luyện tập</span></button>
+      <button class="tab" type="button" role="tab" id="tab-4" data-view="v4" aria-controls="v4" aria-selected="false" tabindex="-1"><span class="num">4</span><span>Kho đề</span></button>
+      <button class="tab" type="button" role="tab" id="tab-5" data-view="v5" aria-controls="v5" aria-selected="false" tabindex="-1"><span class="num">5</span><span>Tiến độ của tôi</span></button>
+    </div>
+    <p class="navnote">Mẹo: dùng phím mũi lên/xuống để chuyển khu vực, phím Tab để đi lần lượt trong nội dung.</p>
+  </nav>
+
+  <main class="main" id="khung-chinh">
+
+    <section class="view" id="v1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" data-active="true">
+      <div class="card">
+        <h2>Tổng quan môn học</h2>
+        <p class="lead">Chủ đề hình học lớp 8: <b>Lăng trụ đứng — Hình chóp tam giác đều</b>. Trang này gồm năm khu vực: tổng quan, bài giảng, luyện tập, kho đề và tiến độ. Toàn bộ chạy trên một tệp HTML duy nhất, mở lên là dùng được, không cần mạng.</p>
+        <div class="grid2" style="margin-top:.9em">
+          <div>
+            <h3>Mục tiêu của chủ đề</h3>
+            <h4>1) Kiến thức</h4>
+            <ul class="tight">
+              <li>Nhận biết được các yếu tố của lăng trụ đứng tam giác: hai mặt đáy, mặt bên, cạnh bên, chiều cao.</li>
+              <li>Mô tả được đặc điểm của hình chóp tam giác đều: đáy là tam giác đều, chân đường cao trùng trọng tâm đáy, các mặt bên là tam giác cân bằng nhau.</li>
+              <li>Nắm được công thức diện tích xung quanh và thể tích của hai khối hình trên.</li>
+            </ul>
+            <h4>2) Năng lực toán học</h4>
+            <ul class="tight">
+              <li><b>Năng lực tư duy và lập luận:</b> phân biệt trung đoạn với cạnh bên, chiều cao với cạnh bên.</li>
+              <li><b>Năng lực mô hình hoá:</b> chuyển bài toán chiếc lều, hộp quà, mái tôn về công thức thể tích.</li>
+              <li><b>Năng lực sử dụng công cụ:</b> vẽ hình biểu diễn của một khối đa diện bằng tay và bằng phần mềm.</li>
+            </ul>
+            <h4>3) Phẩm chất</h4>
+            <ul class="tight">
+              <li>Cẩn thận khi đọc đề: đơn vị diện tích và đơn vị thể tích khác nhau.</li>
+              <li>Chăm chỉ làm lại câu sai trong phần Luyện tập cho tới khi đúng.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Học sinh tự kiểm tra nhanh</h3>
+            <div class="note">Sau khi học xong tiết 4, em phải tính được <b>diện tích xung quanh</b> và <b>thể tích</b> của một lăng trụ đứng tam giác đều khi biết cạnh đáy và chiều cao. Sau tiết 7, em làm được hai việc đó với hình chóp tam giác đều.</div>
+            <h4>Quy ước dùng trang</h4>
+            <ul class="tight">
+              <li>Chọn khu vực ở thanh bên trái (hoặc phía trên trên điện thoại).</li>
+              <li>Ở khu <b>Luyện tập</b>: chạm vào một đáp án, kết quả hiện ngay dưới câu.</li>
+              <li>Ở khu <b>Kho đề</b>: bấm nút mức độ để chỉ hiện những đề có câu hỏi ở mức đó.</li>
+              <li>Ở khu <b>Tiến độ của tôi</b>: đánh dấu tiết đã học, máy sẽ tự nhớ trên thiết bị này.</li>
+            </ul>
+            <h4>Công cụ cần chuẩn bị</h4>
+            <ul class="tight">
+              <li>Một mô hình lăng trụ đứng tam giác bằng bìa (hoặc ảnh chụp thật của chiếc lều/trụ băng).</li>
+              <li>Thước kẻ, compa, máy tính cầm tay.</li>
+              <li>Thiết bị mở được tệp HTML này (máy tính hoặc điện thoại).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Yêu cầu cần đạt</h2>
+        <p class="lead">Bảng dưới là dữ liệu minh hoạ cho bản mẫu; khi dạy thật, thầy/cô đối chiếu với sách giáo khoa đang dùng và hướng dẫn giảm tải của Sở.</p>
+        <div class="tablewrap">
+          <table>
+            <caption>Yêu cầu cần đạt của chủ đề (minh hoạ)</caption>
+            <thead>
+              <tr><th scope="col">Nội dung</th><th scope="col">Yêu cầu cần đạt</th><th scope="col" class="c">Mức độ</th><th scope="col">Sản phẩm kiểm chứng</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lăng trụ đứng tam giác</td><td>Chỉ ra được mặt đáy, mặt bên, cạnh bên, chiều cao trên hình biểu diễn.</td><td class="c">Nhận biết</td><td>Hình vẽ có chú thích trong vở</td></tr>
+              <tr><td>Lăng trụ đứng tam giác</td><td>Tính được diện tích xung quanh theo công thức S<sub>xq</sub> = C<sub>đáy</sub> · h.</td><td class="c">Thông hiểu</td><td>2 bài trong khu Luyện tập</td></tr>
+              <tr><td>Thể tích lăng trụ đứng</td><td>Vận dụng V = S<sub>đáy</sub> · h để giải bài toán có nội dung thực tế.</td><td class="c">Vận dụng</td><td>Bài toán chiếc lều vải</td></tr>
+              <tr><td>Hình chóp tam giác đều</td><td>Nêu được đặc điểm đáy, chân đường cao, trung đoạn; phân biệt trung đoạn và cạnh bên.</td><td class="c">Nhận biết</td><td>Phiếu học tập số 2</td></tr>
+              <tr><td>Diện tích xung quanh hình chóp đều</td><td>Tính được S<sub>xq</sub> = ½ · C<sub>đáy</sub> · d và S<sub>tp</sub> = S<sub>xq</sub> + S<sub>đáy</sub>.</td><td class="c">Thông hiểu</td><td>2 bài trong khu Luyện tập</td></tr>
+              <tr><td>Thể tích hình chóp đều</td><td>Tính được V = ⅓ · S<sub>đáy</sub> · h; giải thích được vì sao gấp 3 lần hình chóp so với lăng trụ cùng đáy, cùng cao.</td><td class="c">Vận dụng</td><td>Thí nghiệm rót nước</td></tr>
+              <tr><td>Thiết diện</td><td>Xác định được dạng thiết diện khi cắt khối bởi mặt phẳng song song đáy hoặc qua một cạnh đáy.</td><td class="c">Vận dụng cao</td><td>Thanh trượt ở Bài 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Phân phối chương trình 8 tiết</h2>
+        <div class="tablewrap">
+          <table>
+            <caption>Kế hoạch dạy học minh hoạ — 8 tiết</caption>
+            <thead>
+              <tr><th scope="col" class="c">Tiết</th><th scope="col">Tên tiết</th><th scope="col">Hoạt động trọng tâm</th><th scope="col">Đồ dùng / học liệu số</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="c">1</td><td>Lăng trụ đứng tam giác</td><td>Khởi động bằng ảnh hộp sữa; tháo — lắp mô hình bìa; ghi tên các yếu tố.</td><td>Mô hình bìa, khu Bài giảng — Bài 1</td></tr>
+              <tr><td class="c">2</td><td>Lăng trụ đứng tứ giác</td><td>So sánh hai loại lăng trụ; vẽ hình biểu diễn.</td><td>Thước, phiếu học tập số 1</td></tr>
+              <tr><td class="c">3</td><td>Diện tích xung quanh của lăng trụ đứng</td><td>Khai triển các mặt bên thành hình chữ nhật để suy ra công thức.</td><td>Hình khai triển bằng giấy</td></tr>
+              <tr><td class="c">4</td><td>Thể tích của lăng trụ đứng</td><td>Bài toán chiếc lều vải; chốt V = S<sub>đáy</sub> · h.</td><td>Khu Luyện tập (câu 1–2)</td></tr>
+              <tr><td class="c">5</td><td>Hình chóp tam giác đều</td><td>Ghép 4 khối chóp vào 1 lăng trụ để cảm nhận tỉ số 1 : 3.</td><td>Khu Bài giảng — Bài 2</td></tr>
+              <tr><td class="c">6</td><td>Diện tích xung quanh hình chóp đều</td><td>Phân biệt trung đoạn và cạnh bên; tính S<sub>xq</sub>, S<sub>tp</sub>.</td><td>Khu Luyện tập (câu 3–4)</td></tr>
+              <tr><td class="c">7</td><td>Thể tích hình chóp tam giác đều</td><td>Thí nghiệm rót nước; vận dụng công thức.</td><td>Cốc nước, mô hình rỗng</td></tr>
+              <tr><td class="c">8</td><td>Luyện tập chung — ôn tập chương</td><td>Chữa bài theo ma trận; làm lại câu sai; đăng kí đề tự luyện.</td><td>Khu Kho đề + Thanh trượt thiết diện</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip" style="margin-top:.8em">Bản in dự phòng khi lớp mất điện: in khu Bài giảng (phần lí thuyết + ví dụ) và khu Luyện tập (chưa hiện đáp án) ra giấy A4 — học sinh vẫn làm và tự chữa được.</div>
+      </div>
+    </section>
+
+    <section class="view" id="v2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden>
+      <div class="card">
+        <h2>Bài giảng</h2>
+        <p class="lead">Ba bài, mỗi bài gồm lí thuyết ngắn, công thức và một ví dụ có lời giải từng bước. Bấm vào tên bài để chuyển.</p>
+        <div class="lessonbar" role="tablist" aria-label="Chọn bài giảng">
+          <button class="chip" type="button" role="tab" data-lesson="1" aria-selected="true">Bài 1 · Lăng trụ đứng tam giác</button>
+          <button class="chip" type="button" role="tab" data-lesson="2" aria-selected="false">Bài 2 · Hình chóp tam giác đều</button>
+          <button class="chip" type="button" role="tab" data-lesson="3" aria-selected="false">Bài 3 · Thể tích và thiết diện</button>
+        </div>
+
+        <div class="lesson" data-lesson="1" data-active="true">
+          <h3>Bài 1. Lăng trụ đứng tam giác</h3>
+          <div class="grid2">
+            <div>
+              <h4>Lí thuyết</h4>
+              <ul class="tight">
+                <li>Lăng trụ đứng tam giác có <b>hai mặt đáy</b> là hai tam giác bằng nhau và nằm trên hai mặt phẳng song song.</li>
+                <li><b>Ba mặt bên</b> là các hình chữ nhật; các cạnh bên song song với nhau và <b>vuông góc với hai mặt đáy</b>.</li>
+                <li>Độ dài cạnh bên gọi là <b>chiều cao</b> của lăng trụ. Nếu đáy là tam giác đều thì lăng trụ gọi là lăng trụ đứng tam giác đều.</li>
+              </ul>
+              <div class="fml"><span class="lbl">Diện tích xung quanh:</span> <i>S</i><sub>xq</sub> = <i>C</i><sub>đáy</sub> · <i>h</i></div>
+              <div class="fml"><span class="lbl">Diện tích toàn phần:</span> <i>S</i><sub>tp</sub> = <i>S</i><sub>xq</sub> + 2 · <i>S</i><sub>đáy</sub></div>
+              <div class="fml"><span class="lbl">Thể tích:</span> <i>V</i> = <i>S</i><sub>đáy</sub> · <i>h</i></div>
+              <div class="fml"><span class="lbl">Đáy tam giác đều cạnh <i>a</i>:</span> <i>S</i><sub>đáy</sub> = <span class="frac"><span class="n"><span class="sqrt">√3</span> · <i>a</i><sup>2</sup></span><span class="d">4</span></span> ≈ 0,433 · <i>a</i><sup>2</sup></div>
+            </div>
+            <figure class="fig">
+              <svg viewBox="0 0 300 200" role="img" aria-labelledby="svg1-title svg1-desc" preserveAspectRatio="xMidYMid meet">
+                <title id="svg1-title">Hình vẽ lăng trụ đứng tam giác đều ABC.A′B′C′</title>
+                <desc id="svg1-desc">Lăng trụ đứng tam giác có hai mặt đáy là tam giác song song, ba mặt bên là hình chữ nhật, chiều cao bằng độ dài cạnh bên.</desc>
+                <polygon points="48,44 152,44 112,16" fill="#dfe8f3" stroke="#14539a" stroke-width="1.6"></polygon>
+                <polygon points="48,168 152,168 112,140" fill="#c9d9ec" stroke="#14539a" stroke-width="1.2"></polygon>
+                <polygon points="48,44 48,168 152,168 152,44" fill="rgba(20,83,154,.10)" stroke="none"></polygon>
+                <line x1="48" y1="168" x2="152" y2="168" stroke="#14539a" stroke-width="2"></line>
+                <line x1="152" y1="168" x2="112" y2="140" stroke="#6b7a90" stroke-width="1.3" stroke-dasharray="5 4"></line>
+                <line x1="112" y1="140" x2="48" y2="168" stroke="#6b7a90" stroke-width="1.3" stroke-dasharray="5 4"></line>
+                <line x1="48" y1="44" x2="48" y2="168" stroke="#14539a" stroke-width="2"></line>
+                <line x1="152" y1="44" x2="152" y2="168" stroke="#14539a" stroke-width="2"></line>
+                <line x1="112" y1="16" x2="112" y2="140" stroke="#6b7a90" stroke-width="1.3" stroke-dasharray="5 4"></line>
+                <line x1="152" y1="44" x2="112" y2="16" stroke="#14539a" stroke-width="1.6"></line>
+                <line x1="112" y1="16" x2="48" y2="44" stroke="#14539a" stroke-width="1.6"></line>
+                <g font-size="12" fill="#1b2532" font-weight="700">
+                  <text x="34" y="182">A</text><text x="156" y="182">B</text><text x="116" y="136">C</text>
+                  <text x="32" y="40">A′</text><text x="156" y="40">B′</text><text x="116" y="13">C′</text>
+                </g>
+                <text x="70" y="106" font-size="10.5" fill="#0e3b70">mặt bên</text>
+                <text x="70" y="119" font-size="10.5" fill="#0e3b70">(hình chữ</text>
+                <text x="70" y="132" font-size="10.5" fill="#0e3b70">nhật)</text>
+                <line x1="30" y1="44" x2="48" y2="44" stroke="#42526b" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="168" x2="48" y2="168" stroke="#42526b" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="47" x2="30" y2="165" stroke="#a12222" stroke-width="1.8"></line>
+                <polygon points="30,44 26,54 34,54" fill="#a12222"></polygon>
+                <polygon points="30,168 26,158 34,158" fill="#a12222"></polygon>
+                <text x="8" y="36" font-size="12" fill="#a12222" font-weight="700">h</text>
+                <line x1="186" y1="182" x2="130" y2="166" stroke="#42526b" stroke-width="1"></line>
+                <text x="190" y="186" font-size="11" fill="#1b2532">mặt đáy ABC</text>
+                <line x1="196" y1="96" x2="153" y2="106" stroke="#42526b" stroke-width="1"></line>
+                <text x="200" y="92" font-size="11" fill="#1b2532">cạnh bên</text>
+                <text x="200" y="105" font-size="11" fill="#1b2532">AA′ = BB′ = CC′</text>
+                <line x1="196" y1="52" x2="120" y2="34" stroke="#42526b" stroke-width="1"></line>
+                <text x="200" y="48" font-size="11" fill="#1b2532">hai đáy song song</text>
+                <text x="200" y="61" font-size="11" fill="#1b2532">và bằng nhau</text>
+              </svg>
+              <figcaption>Hình 1. Lăng trụ đứng tam giác đều ABC.A′B′C′ vẽ bằng SVG nội tuyến. Mũi tên đỏ bên trái là <b>chiều cao h = AA′</b>; nét đứt là cạnh bị che.</figcaption>
+            </figure>
+          </div>
+
+          <div class="worked">
+            <b>Ví dụ 1.</b> Một lều vải dạng lăng trụ đứng tam giác đều có cạnh đáy 120 cm, chiều cao lều 200 cm (số liệu minh hoạ). Tính diện tích vải cần may hai mặt bên và hai đáy (không tính sàn).
+            <ol class="steps">
+              <li>Chu vi đáy: C<sub>đáy</sub> = 3 · 120 = 360 cm. <span class="why">Đáy là tam giác đều nên ba cạnh bằng nhau.</span></li>
+              <li>Diện tích xung quanh: S<sub>xq</sub> = 360 · 200 = 72 000 cm². <span class="why">Bốn "tấm" vải xung quanh trải ra thành một hình chữ nhật lớn.</span></li>
+              <li>Diện tích một đáy: S<sub>đáy</sub> = (√3 · 120²)/4 ≈ 6 235 cm². <span class="why">Công thức diện tích tam giác đều.</span></li>
+              <li>Tổng vải = S<sub>xq</sub> + 2 · S<sub>đáy</sub> ≈ 72 000 + 12 470 = 84 470 cm² ≈ <b>8,45 m²</b>. <span class="why">Đổi 1 m² = 10 000 cm².</span></li>
+            </ol>
+          </div>
+          <div class="tip" style="margin-top:.7em">Lỗi hay gặp: học sinh lấy diện tích <b>một</b> mặt bên nhân 3 nhưng lại tính S<sub>tp</sub> chỉ cộng thêm <b>một</b> đáy — luôn nhớ lăng trụ có <b>hai</b> đáy.</div>
+        </div>
+
+        <div class="lesson" data-lesson="2">
+          <h3>Bài 2. Hình chóp tam giác đều</h3>
+          <div class="grid2">
+            <div>
+              <h4>Lí thuyết</h4>
+              <ul class="tight">
+                <li>Đáy là một <b>tam giác đều</b>; các cạnh bên bằng nhau và các mặt bên là các <b>tam giác cân bằng nhau</b>.</li>
+                <li>Chân đường cao trùng <b>trọng tâm</b> của tam giác đáy (đồng thời là trực tâm, tâm đường tròn nội tiếp — vì đáy đều).</li>
+                <li><b>Trung đoạn</b> d là chiều cao của một mặt bên (đoạn nối đỉnh chóp với trung điểm một cạnh đáy).</li>
+              </ul>
+              <div class="fml"><span class="lbl">Diện tích xung quanh:</span> <i>S</i><sub>xq</sub> = <span class="frac"><span class="n">1</span><span class="d">2</span></span> · <i>C</i><sub>đáy</sub> · <i>d</i></div>
+              <div class="fml"><span class="lbl">Diện tích toàn phần:</span> <i>S</i><sub>tp</sub> = <i>S</i><sub>xq</sub> + <i>S</i><sub>đáy</sub></div>
+              <div class="fml"><span class="lbl">Thể tích:</span> <i>V</i> = <span class="frac"><span class="n">1</span><span class="d">3</span></span> · <i>S</i><sub>đáy</sub> · <i>h</i></div>
+              <div class="fml"><span class="lbl">Liên hệ cạnh:</span> <i>h</i><sup>2</sup> + <span class="frac"><span class="n"><i>a</i></span><span class="d">2√3</span></span><sup style="font-size:.8em">2</sup> = <i>l</i><sup>2</sup> và <i>d</i><sup>2</sup> = <i>h</i><sup>2</sup> + <span class="frac"><span class="n"><i>a</i></span><span class="d">2√3</span></span><sup style="font-size:.8em">2</sup></div>
+            </div>
+            <figure class="fig">
+              <svg viewBox="0 0 300 200" role="img" aria-labelledby="svg2-title svg2-desc" preserveAspectRatio="xMidYMid meet">
+                <title id="svg2-title">Hình vẽ hình chóp tam giác đều S.ABC</title>
+                <desc id="svg2-desc">Hình chóp tam giác đều có đáy là tam giác đều, chân đường cao trùng trọng tâm đáy, trung đoạn là chiều cao của một mặt bên.</desc>
+                <polygon points="30,150 120,175 150,120" fill="#c9d9ec" stroke="#14539a" stroke-width="1.3"></polygon>
+                <polygon points="100,40 150,120 120,175" fill="rgba(20,83,154,.16)" stroke="#14539a" stroke-width="1.6"></polygon>
+                <polygon points="100,40 30,150 120,175" fill="rgba(20,83,154,.10)" stroke="#14539a" stroke-width="1.8"></polygon>
+                <polygon points="100,40 30,150 150,120" fill="none" stroke="#6b7a90" stroke-width="1.2" stroke-dasharray="5 4"></polygon>
+                <line x1="100" y1="40" x2="100" y2="148" stroke="#a12222" stroke-width="1.8" stroke-dasharray="6 4"></line>
+                <line x1="100" y1="40" x2="75" y2="162" stroke="#1b6b3a" stroke-width="2.2"></line>
+                <line x1="100" y1="141" x2="107" y2="143" stroke="#a12222" stroke-width="1.2"></line>
+                <circle cx="75" cy="162" r="2.4" fill="#1b6b3a"></circle>
+                <circle cx="100" cy="148" r="2.4" fill="#a12222"></circle>
+                <g font-size="12" fill="#1b2532" font-weight="700">
+                  <text x="94" y="32">S</text><text x="14" y="162">A</text><text x="118" y="192">B</text><text x="154" y="118">C</text>
+                </g>
+                <text x="82" y="156" font-size="11" fill="#a12222" font-weight="700">G</text>
+                <text x="58" y="176" font-size="11" fill="#1b6b3a" font-weight="700">M</text>
+                <line x1="182" y1="78" x2="90" y2="96" stroke="#1b6b3a" stroke-width="1"></line>
+                <text x="186" y="74" font-size="11" fill="#1b6b3a" font-weight="700">d = SM: trung đoạn</text>
+                <line x1="182" y1="106" x2="102" y2="112" stroke="#a12222" stroke-width="1"></line>
+                <text x="186" y="110" font-size="11" fill="#a12222" font-weight="700">h = SG: chiều cao</text>
+                <line x1="182" y1="150" x2="128" y2="158" stroke="#42526b" stroke-width="1"></line>
+                <text x="186" y="146" font-size="11" fill="#1b2532">đáy ABC là tam giác đều,</text>
+                <text x="186" y="159" font-size="11" fill="#1b2532">G là trọng tâm đáy</text>
+                <text x="186" y="180" font-size="11" fill="#1b2532">M là trung điểm AB</text>
+                <line x1="182" y1="176" x2="80" y2="168" stroke="#42526b" stroke-width="1"></line>
+              </svg>
+              <figcaption>Hình 2. Hình chóp tam giác đều S.ABC. Nét đứt màu đỏ là chiều cao <b>SG</b> (G là trọng tâm đáy); đoạn xanh lá là <b>trung đoạn d = SM</b> với M là trung điểm AB; nét đứt mảnh là cạnh bị che.</figcaption>
+            </figure>
+          </div>
+
+          <div class="worked">
+            <b>Ví dụ 2.</b> Hình chóp tam giác đều có cạnh đáy a = 8 cm, cạnh bên l = 5 cm. Tính diện tích xung quanh và thể tích (làm tròn kết quả đến 0,1).
+            <ol class="steps">
+              <li>Nửa cạnh đáy: AM = 4 cm. Mặt bên SAB cân tại S nên SM ⊥ AB. <span class="why">Chiều cao của tam giác cân hạ xuống cạnh đáy cũng là trung tuyến.</span></li>
+              <li>Trung đoạn: d = SM = √(5² − 4²) = √9 = 3 cm. <span class="why">Định lí Pythagore trong tam giác vuông SMA.</span></li>
+              <li>S<sub>xq</sub> = ½ · C<sub>đáy</sub> · d = ½ · 24 · 3 = <b>36 cm²</b>. <span class="why">Ba mặt bên bằng nhau, mỗi mặt có diện tích ½ · 8 · 3 = 12 cm².</span></li>
+              <li>S<sub>đáy</sub> = (√3 · 8²)/4 = 16√3 ≈ 27,71 cm². <span class="why">Đáy là tam giác đều cạnh 8.</span></li>
+              <li>GM = (√3 · 8)/6 ≈ 2,31 cm, suy ra h = SG = √(d² − GM²) = √(9 − 5,33) ≈ 1,915 cm. <span class="why">G cách trung điểm cạnh đáy một khoảng bằng ⅓ đường trung tuyến.</span></li>
+              <li>V = ⅓ · 27,71 · 1,915 ≈ <b>17,7 cm³</b>. <span class="why">Chú ý chia cho 3 — đây là điểm khác biệt với lăng trụ.</span></li>
+            </ol>
+          </div>
+          <div class="tip" style="margin-top:.7em">Nên cho học sinh so sánh trực tiếp: <b>trung đoạn d</b> nằm trong mặt bên, còn <b>cạnh bên l</b> là cạnh chung của hai mặt bên. Dùng chính hình 2 để chỉ.</div>
+        </div>
+
+        <div class="lesson" data-lesson="3">
+          <h3>Bài 3. Thể tích và thiết diện</h3>
+          <div class="grid2">
+            <div>
+              <h4>Lí thuyết</h4>
+              <ul class="tight">
+                <li>Cắt lăng trụ đứng tam giác đều ABC.A′B′C′ bởi mặt phẳng <b>song song với đáy</b>: thiết diện là tam giác đều <b>bằng đáy</b>.</li>
+                <li>Cắt bởi mặt phẳng đi qua một cạnh đáy (ví dụ AB) và một điểm M trên cạnh bên qua đỉnh còn lại: thiết diện là <b>tam giác ABM</b>.</li>
+                <li>Kéo M lên cao thì tam giác ABM "nghiêng" dần và <b>diện tích tăng</b>, dù đáy AB không đổi.</li>
+              </ul>
+              <div class="fml"><span class="lbl">Diện tích thiết diện ABM:</span> S = <span class="frac"><span class="n">1</span><span class="d">2</span></span> · <i>a</i> · <span class="sqrt"><span style="white-space:nowrap"><span class="frac" style="font-size:.85em"><span class="n">3<i>a</i><sup>2</sup></span><span class="d">4</span></span> + <i>t</i><sup>2</sup><i>h</i><sup>2</sup></span></span></div>
+              <div class="fml"><span class="lbl">Tỉ số thể tích (chóp cắt song song đáy):</span> <span class="frac"><span class="n"><i>V</i><sub>chóp nhỏ</sub></span><span class="d"><i>V</i><sub>chóp</sub></span></span> = <i>k</i><sup>3</sup> (với k là tỉ số đồng dạng)</div>
+              <div class="note">Kéo thanh trượt dưới đây để thay đổi vị trí điểm M và quan sát thiết diện đổi dạng. Con số bên dưới hình được tính đúng bằng công thức ở trên.</div>
+            </div>
+            <div class="fig">
+              <div class="slidewrap">
+                <label for="sl-ct">Điểm M chạy trên cạnh bên:</label>
+                <input type="range" id="sl-ct" min="0" max="100" step="5" value="40" aria-describedby="val-t read-thetich">
+                <span id="val-t">t = 40% chiều cao</span>
+              </div>
+              <canvas id="cn-thietdien" width="420" height="280" role="img" aria-label="Hình vẽ thiết diện tam giác ABM của lăng trụ đứng tam giác khi thay đổi vị trí điểm M trên cạnh bên"></canvas>
+              <p class="readout" id="read-thetich" role="status"></p>
+              <figcaption class="cap" style="font-size:.85rem;color:#42526b;margin-top:.3em">Hình 3. Vẽ bằng canvas, cập nhật thật mỗi lần kéo thanh trượt.</figcaption>
+            </div>
+          </div>
+
+          <div class="worked">
+            <b>Ví dụ 3.</b> Lăng trụ đứng tam giác đều có cạnh đáy a = 6 cm, chiều cao h = 10 cm. Gọi M là điểm trên cạnh bên qua C với CM = 4 cm. Tính diện tích thiết diện ABM.
+            <ol class="steps">
+              <li>Chọn hệ trục: A(−3; 0; 0), B(3; 0; 0), C(0; 3√3; 0). <span class="why">Đường cao tam giác đều cạnh 6 bằng 3√3 ≈ 5,196.</span></li>
+              <li>Suy ra M(0; 3√3; 4). <span class="why">M nằm ngay trên C, cao lên 4 cm.</span></li>
+              <li>Gọi O là trung điểm AB, O(0; 0; 0). Ta có OM = √((3√3)² + 4²) = √(27 + 16) = √43 ≈ 6,557 cm. <span class="why">AB ⊥ OM vì AB vuông góc với mặt phẳng chứa C, M và trung điểm O.</span></li>
+              <li>S<sub>ABM</sub> = ½ · 6 · √43 ≈ <b>19,67 cm²</b>. <span class="why">Khi t = 1 (M ≡ C′) diện tích lớn nhất: ½ · 6 · √67 ≈ 24,54 cm².</span></li>
+            </ol>
+          </div>
+          <div class="tip" style="margin-top:.7em">Cho học sinh đoán trước khi kéo thanh trượt: "Thiết diện to lên hay nhỏ đi? Vì sao?" — sau đó mới kiểm chứng bằng con số.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bảng công thức tổng hợp của chủ đề</h3>
+        <div class="tablewrap">
+          <table>
+            <caption>Đối chiếu hai khối hình (minh hoạ)</caption>
+            <thead><tr><th scope="col">Đại lượng</th><th scope="col">Lăng trụ đứng tam giác</th><th scope="col">Hình chóp tam giác đều</th></tr></thead>
+            <tbody>
+              <tr><td>Diện tích xung quanh</td><td>S<sub>xq</sub> = C<sub>đáy</sub> · h</td><td>S<sub>xq</sub> = ½ · C<sub>đáy</sub> · d</td></tr>
+              <tr><td>Diện tích toàn phần</td><td>S<sub>tp</sub> = S<sub>xq</sub> + 2S<sub>đáy</sub></td><td>S<sub>tp</sub> = S<sub>xq</sub> + S<sub>đáy</sub></td></tr>
+              <tr><td>Thể tích</td><td>V = S<sub>đáy</sub> · h</td><td>V = ⅓ · S<sub>đáy</sub> · h</td></tr>
+              <tr><td>Chân đường cao</td><td>Không khái niệm tương ứng (cạnh bên ⊥ đáy)</td><td>Trọng tâm tam giác đáy</td></tr>
+              <tr><td>Đơn vị</td><td colspan="2">Diện tích: cm², m² — Thể tích: cm³, m³, lít (1 lít = 1 000 cm³)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v3" role="tabpanel" aria-labelledby="tab-3" tabindex="0" hidden>
+      <div class="card">
+        <h2>Luyện tập — 6 câu trắc nghiệm</h2>
+        <p class="lead">Chọn một đáp án cho mỗi câu; phản hồi và lời giải hiện ngay dưới câu đó, không cần chờ hết bài. Làm xong cả 6 câu sẽ hiện điểm và số câu sai theo từng chủ đề.</p>
+        <div class="rowbtns">
+          <button class="btn ghost" type="button" id="btn-reset">Làm lại từ đầu</button>
+        </div>
+        <div id="dsl-quiz" style="margin-top:.9em"></div>
+        <h3>Kết quả</h3>
+        <p id="chot-msg" class="lead" role="status"></p>
+        <div class="results" id="dsl-ketqua" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v4" role="tabpanel" aria-labelledby="tab-4" tabindex="0" hidden>
+      <div class="card">
+        <h2>Kho đề</h2>
+        <p class="lead">Bốn đề minh hoạ cho chủ đề, mỗi đề kèm ma trận mức độ hai cột. Bấm một mức độ để chỉ hiện những đề có câu hỏi ở mức đó.</p>
+        <div class="filters" role="group" aria-label="Lọc đề theo mức độ nhận thức" id="dsl-filters">
+          <button class="chip fchip" type="button" data-level="tatca" aria-pressed="true">Tất cả</button>
+          <button class="chip fchip" type="button" data-level="nhanbiet" aria-pressed="false">Nhận biết</button>
+          <button class="chip fchip" type="button" data-level="thonghieu" aria-pressed="false">Thông hiểu</button>
+          <button class="chip fchip" type="button" data-level="vandung" aria-pressed="false">Vận dụng</button>
+          <button class="chip fchip" type="button" data-level="vandungcao" aria-pressed="false">Vận dụng cao</button>
+          <span id="dem-de" class="lead" role="status"></span>
+        </div>
+        <div id="dsl-papers"></div>
+        <p class="emptymsg" id="dsl-trong">Chưa có đề nào ở mức độ này trong bản mẫu.</p>
+        <div class="tip" style="margin-top:.9em">Gợi ý dùng cho lớp: cho học sinh tự chọn đề theo mức độ đang cần bồi dưỡng, sau đó giáo viên in phần đề và đáp án từ khu này. Tỉ lệ 40–30–20–10 hoặc 30–25–35–10 ở trên là số liệu minh hoạ, cần thay bằng tỉ lệ do tổ chuyên môn quy định.</div>
+      </div>
+    </section>
+
+    <section class="view" id="v5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+      <div class="card">
+        <h2>Tiến độ của tôi</h2>
+        <p class="lead">Đánh dấu những tiết em đã học. Máy sẽ tự lưu trên chính thiết bị này (bằng localStorage), lần sau mở lại vẫn còn.</p>
+        <div class="grid2" style="margin-top:.9em;align-items:start">
+          <div>
+            <h3>Tổng tiến độ chủ đề</h3>
+            <p class="stat" style="display:inline-block;padding:.5em .9em"><span class="big" id="pc-big">0,0%</span></p>
+            <div class="bar" role="progressbar" aria-label="Tiến độ học 8 tiết" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar-holder"><i id="bar-tienso"></i></div>
+            <p class="barlab" id="lab-tienso"></p>
+            <p class="lead" id="luu-note"></p>
+            <div class="rowbtns">
+              <button class="btn ghost" type="button" id="btn-tatca">Đánh dấu đã học cả 8 tiết</button>
+              <button class="btn ghost" type="button" id="btn-xoa">Xoá toàn bộ đánh dấu</button>
+            </div>
+          </div>
+          <div>
+            <h3>Việc nên làm sau mỗi tiết</h3>
+            <ul class="tight">
+              <li>Tiết 1–2: vẽ lại hình biểu diễn của lăng trụ đứng tam giác vào vở, ghi đủ tên các yếu tố.</li>
+              <li>Tiết 3–4: hoàn thành câu 1–2 ở khu Luyện tập; nếu sai, đọc lại Bài 1 rồi bấm "Làm lại từ đầu".</li>
+              <li>Tiết 5–6: chỉ ra trên Hình 2 đâu là trung đoạn, đâu là cạnh bên; làm câu 3–4.</li>
+              <li>Tiết 7: làm câu 5–6, ghi lại vì sao phải chia 3.</li>
+              <li>Tiết 8: chọn một đề trong Kho đề vừa sức, bấm "Xem đặc tả" để biết đề kiểm tra những gì.</li>
+            </ul>
+            <div class="note">Không có họ tên hay thông tin cá nhân nào ở trang này. Nếu thầy/cô nhân bản để dùng cho lớp, hãy cho học sinh nhập mã số (ví dụ HS01) chứ không nhập tên thật.</div>
+          </div>
+        </div>
+        <h3> Tám tiết của chủ đề</h3>
+        <div class="lessons-pick" id="dsl-tienso"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>Bản mẫu minh họa — dữ liệu giả định, không dùng cho lớp thật.</b></p>
+    <p>Tệp HTML duy nhất, toàn bộ CSS và JavaScript nhúng bên trong, không gọi ra bên ngoài. Học liệu chỉ mang tính minh hoạ cho hoạt động "dựng website môn học bằng Qoder Sites"; giáo viên cần đối chiếu sách giáo khoa đang dùng và công văn hướng dẫn hiện hành của Sở GD&amp;ĐT trước khi sử dụng.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ==== KHOI tao: toan bo gan listener sau khi DOM san sang ==== */
+(function(){
+
+/*PURE-START*/
+var TopicKey = {
+  "langtru":"Lăng trụ đứng",
+  "chop":"Hình chóp tam giác đều",
+  "thetich":"Thể tích & thiết diện"
+};
+
+/* Tinh thiet dien cat lang tru dung tam giac deu boi mat phang
+   qua canh day AB va diem M tren canh ben doi dien, cao t*h. */
+function sectionArea(a, h, t){
+  if(!(a>0) || !(h>0)) return {a:0,h:0,t:0,area:0,mid:0};
+  var tt = Math.min(1, Math.max(0, Number(t) || 0));
+  var mid = Math.sqrt((3*a*a)/4 + tt*tt*h*h);
+  return {a:a, h:h, t:tt, mid:mid, area:0.5*a*mid};
+}
+
+/* Chieu phoi goc ngheng: xoay quanh truc dang (30 do) roi lech sau sang phai.
+   Tra ve toa do pixel trong he canvas. */
+function project(p, s, ox, oy){
+  var rx = 0.8660*p.X - 0.5*p.Y;
+  var ry = 0.5*p.X + 0.8660*p.Y;
+  return { x: ox + (rx + 0.55*ry) * s, y: oy + (-0.30*ry - p.Z) * s };
+}
+
+/* Cac dinh cua lang tru + thiet dien tai ti so t (don vi: cm) */
+function solidPoints(a, h, t){
+  var q = Math.sqrt(3)/2*a;
+  var A = {X:-a/2, Y:0,   Z:0};
+  var B = {X: a/2, Y:0,   Z:0};
+  var C = {X:0,    Y:q,   Z:0};
+  return {
+    A:A, B:B, C:C,
+    A2:{X:-a/2,Y:0,Z:h}, B2:{X:a/2,Y:0,Z:h}, C2:{X:0,Y:q,Z:h},
+    M:{X:0, Y:q, Z:t*h}
+  };
+}
+
+/* Tinh diem % tien do, lam tron ve 1 le sau 1 chu so thap phan */
+function percent(done, total){
+  if(!total || total <= 0) return 0;
+  var p = (Math.min(done, total) / total) * 100;
+  return Math.round(p * 10) / 10;
+}
+
+/* Cham danh gia trac nghiem: mang ket qua -> {dung, sai, diem, theoChuDe} */
+function gradeQuiz(items, picked){
+  var dung = 0, sai = 0, theo = {};
+  for(var i=0;i<items.length;i++){
+    var it = items[i];
+    if(picked[i] === undefined || picked[i] === null || picked[i] < 0) continue;
+    var t = TopicKey[it.topic] || it.topic;
+    if(!theo[t]) theo[t] = {dat:0, tong:0};
+    theo[t].tong++;
+    if(picked[i] === it.answer){ dung++; theo[t].dat++; } else { sai++; }
+  }
+  var diem = items.length ? Math.round((dung/items.length)*100)/10 : 0;
+  return {dung:dung, sai:sai, diem:diem, theo:theo, tong:items.length};
+}
+
+/* Loc de theo muc do. level = "tat ca" tra ve toan bo */
+function filterPapers(papers, level){
+  if(!level || level === "tatca") return papers.slice();
+  var out = [];
+  for(var i=0;i<papers.length;i++){
+    if(Number(papers[i].muc[level] || 0) > 0) out.push(papers[i]);
+  }
+  return out;
+}
+/*PURE-END*/
+
+var QUIZ = [
+  {topic:"langtru",
+   q:"Lăng trụ đứng tam giác có bao nhiêu mặt?",
+   options:["3 mặt","4 mặt","5 mặt","6 mặt"], answer:2,
+   explain:"Lăng trụ đứng tam giác có 2 mặt đáy là tam giác và 3 mặt bên là hình chữ nhật, vậy tất cả 2 + 3 = <b>5 mặt</b>. Đừng nhầm với 6 đỉnh hay 9 cạnh."},
+  {topic:"langtru",
+   q:"Lăng trụ đứng tam giác đều có cạnh đáy 4 cm, chiều cao 9 cm. Diện tích xung quanh của lăng trụ là",
+   options:["36 cm²","48 cm²","108 cm²","144 cm²"], answer:2,
+   explain:"S<sub>xq</sub> = chu vi đáy · chiều cao = (3 · 4) · 9 = 12 · 9 = <b>108 cm²</b>. Đáp án 36 cm² là em chỉ lấy một mặt bên; 48 cm² là nhầm sang chu vi nhân nửa chiều cao."},
+  {topic:"chop",
+   q:"Cho hình chóp tam giác đều S.ABC. Khẳng định nào sau đây đúng?",
+   options:["Ba mặt bên là ba tam giác cân bằng nhau","Đáy ABC là hình vuông","Chiều cao của hình chóp đi qua trung điểm một cạnh đáy","Bốn cạnh bên đôi một không bằng nhau"], answer:0,
+   explain:"Vì đáy là tam giác đều và chân đường cao trùng trọng tâm đáy nên SA = SB = SC; ba mặt bên là ba tam giác cân <b>bằng nhau</b>. Chiều cao đi qua <b>trọng tâm</b> đáy chứ không đi qua trung điểm cạnh đáy."},
+  {topic:"chop",
+   q:"Hình chóp tam giác đều có cạnh đáy 6 cm, trung đoạn 5 cm. Diện tích xung quanh là",
+   options:["30 cm²","45 cm²","54 cm²","90 cm²"], answer:1,
+   explain:"S<sub>xq</sub> = ½ · chu vi đáy · trung đoạn = ½ · (3 · 6) · 5 = ½ · 18 · 5 = <b>45 cm²</b>. Nếu lấy 90 cm² là em quên thừa số ½; 54 cm² là nhầm trung đoạn thành cạnh bên."},
+  {topic:"thetich",
+   q:"Hình chóp tam giác đều có diện tích đáy 12 cm² và chiều cao 9 cm. Thể tích của khối chóp là",
+   options:["108 cm³","54 cm³","36 cm³","24 cm³"], answer:2,
+   explain:"V = ⅓ · S<sub>đáy</sub> · h = ⅓ · 12 · 9 = <b>36 cm³</b>. Đáp án 108 cm³ là quên chia 3 — đây là lỗi phổ biến nhất khi so sánh với công thức lăng trụ."},
+  {topic:"thetich",
+   q:"Một lăng trụ đứng và một hình chóp tam giác đều có cùng diện tích đáy và cùng chiều cao. Thể tích của lăng trụ gấp mấy lần thể tích của hình chóp?",
+   options:["1 lần","2 lần","3 lần","6 lần"], answer:2,
+   explain:"V<sub>lăng trụ</sub> = S<sub>đáy</sub> · h, còn V<sub>chóp</sub> = ⅓ · S<sub>đáy</sub> · h. Lập tỉ số được <b>3 lần</b>. Có thể kiểm chứng bằng cách rót đầy nước: ba khối chóp ghép lại vừa khít một lăng trụ."}
+];
+
+var PAPERS = [
+  {ten:"Đề số 1 — Kiểm tra 15 phút (giữa chương)",
+   thoiGian:"15 phút", sO:10, tnTruan:"8 câu", tlTruan:"2 câu", ghiChu:"Trắc nghiệm nhiều lựa chọn + tự luận ngắn",
+   muc:{nhanbiet:4, thonghieu:3, vandung:2, vandungcao:1},
+   tyle:{nhanbiet:"40%", thonghieu:"30%", vandung:"20%", vandungcao:"10%"},
+   dacTa:"Nhận biết: gọi tên các yếu tố của lăng trụ đứng tam giác, đếm số mặt/cạnh/đỉnh. Thông hiểu: tính diện tích xung quanh khi biết cạnh đáy và chiều cao. Vận dụng: giải bài toán thực tế về chiếc lều vải dạng lăng trụ đứng. Vận dụng cao: tìm tỉ số thể tích khi gấp đôi cạnh đáy."},
+  {ten:"Đề số 2 — Kiểm tra 45 phút (cuối chương)",
+   thoiGian:"45 phút", sO:20, tnTruan:"14 câu", tlTruan:"6 câu", ghiChu:"Ma trận chuẩn 30–40–25–5",
+   muc:{nhanbiet:6, thonghieu:5, vandung:6, vandungcao:3},
+   tyle:{nhanbiet:"30%", thonghieu:"25%", vandung:"35%", vandungcao:"10%"},
+   dacTa:"Nhận biết: định nghĩa hình chóp tam giác đều, công thức thể tích. Thông hiểu: đổi giữa trung đoạn, cạnh bên và chiều cao. Vận dụng: tính thể tích khối chóp cắt bởi mặt phẳng song song đáy. Vận dụng cao: bài toán thiết diện qua một cạnh đáy của lăng trụ đứng."},
+  {ten:"Đề số 3 — Phụ đạo học sinh chưa đạt (cơ bản)",
+   thoiGian:"20 phút", sO:15, tnTruan:"15 câu", tlTruan:"0 câu", ghiChu:"Chỉ gồm hai mức đầu, dùng cho tiết tự học",
+   muc:{nhanbiet:8, thonghieu:7, vandung:0, vandungcao:0},
+   tyle:{nhanbiet:"55%", thonghieu:"45%", vandung:"0%", vandungcao:"0%"},
+   dacTa:"Toàn bộ câu hỏi ở mức nhận biết và thông hiểu, mỗi câu kèm gợi ý từng bước trong đáp án. Phù hợp để học sinh làm lại nhiều lần trên website; giáo viên chỉ cần in phần đáp án."},
+  {ten:"Đề số 4 — Chuyên đề bồi dưỡng (thiết diện và thể tích)",
+   thoiGian:"45 phút", sO:20, tnTruan:"6 câu", tlTruan:"14 câu", ghiChu:"Tăng cường vận dụng cao, có hình vẽ",
+   muc:{nhanbiet:2, thonghieu:4, vandung:6, vandungcao:8},
+   tyle:{nhanbiet:"10%", thonghieu:"20%", vandung:"30%", vandungcao:"40%"},
+   dacTa:"Nhận biết: nêu công thức. Thông hiểu: xác định dạng thiết diện. Vận dụng: tính diện tích thiết diện qua cạnh đáy của lăng trụ đứng tam giác. Vận dụng cao: tối ưu diện tích thiết diện theo vị trí điểm cắt — có thể cho học sinh khám phá bằng thanh trượt ở khu Bài giảng."}
+];
+var LEVELS = [
+  {key:"nhanbiet", label:"Nhận biết"},
+  {key:"thonghieu", label:"Thông hiểu"},
+  {key:"vandung", label:"Vận dụng"},
+  {key:"vandungcao", label:"Vận dụng cao"}
+];
+
+var SLOTS = [
+  {id:"t1", label:"Tiết 1", ten:"Lăng trụ đứng tam giác — nhận biết các yếu tố"},
+  {id:"t2", label:"Tiết 2", ten:"Lăng trụ đứng tứ giác — khai thác hình biểu diễn"},
+  {id:"t3", label:"Tiết 3", ten:"Diện tích xung quanh của lăng trụ đứng"},
+  {id:"t4", label:"Tiết 4", ten:"Thể tích của lăng trụ đứng tam giác, tứ giác"},
+  {id:"t5", label:"Tiết 5", ten:"Hình chóp tam giác đều — các yếu tố cơ bản"},
+  {id:"t6", label:"Tiết 6", ten:"Diện tích xung quanh của hình chóp tam giác đều"},
+  {id:"t7", label:"Tiết 7", ten:"Thể tích của hình chóp tam giác đều"},
+  {id:"t8", label:"Tiết 8", ten:"Luyện tập chung và ôn tập chương"}
+];
+var STORE_KEY = "toan8.langtru.tienso";
+
+/* == Trang thai = = */
+var state = { picked:[], view:"v1", level:"tatca", checked:{} };
+var memory = null;
+
+/* ==== Khoi tao: moi listener duoc gan sau khi DOM san sang ==== */
+function boot(){
+  loadProgress();
+  renderQuiz();
+  renderPapers();
+  renderLessons();
+  renderProgress();
+  wireTabs();
+  wireChips();
+  wireFilters();
+  wireActions();
+  wireCanvas();
+  wireProgress();
+  showView("v1", false);
+  showLesson(1);
+  updateQuizSummary();
+}
+
+/* ---------- dieu huong tab ---------- */
+function showView(id, focusIt){
+  var views = document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++){
+    var on = views[i].id === id;
+    views[i].setAttribute("data-active", on ? "true" : "false");
+    if(on) views[i].removeAttribute("hidden"); else views[i].setAttribute("hidden","");
+  }
+  var tabs = document.querySelectorAll(".tab");
+  for(var j=0;j<tabs.length;j++){
+    var sel = tabs[j].getAttribute("data-view") === id;
+    tabs[j].setAttribute("aria-selected", sel ? "true" : "false");
+    tabs[j].setAttribute("tabindex", sel ? "0" : "-1");
+    if(sel && focusIt) tabs[j].focus();
+  }
+  state.view = id;
+}
+function wireTabs(){
+  var tabs = document.querySelectorAll(".tab");
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener("click", function(){ showView(this.getAttribute("data-view"), false); });
+    tabs[i].addEventListener("keydown", function(e){
+      var k = e.key, dir = 0;
+      if(k === "ArrowDown" || k === "ArrowRight") dir = 1;
+      else if(k === "ArrowUp" || k === "ArrowLeft") dir = -1;
+      else if(k === "Home"){ e.preventDefault(); showView("v1", true); return; }
+      else if(k === "End"){ e.preventDefault(); showView("v5", true); return; }
+      if(!dir) return;
+      e.preventDefault();
+      var all = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      var at = all.indexOf(this);
+      var nx = (at + dir + all.length) % all.length;
+      showView(all[nx].getAttribute("data-view"), true);
+    });
+  }
+}
+
+/* ---------- chuyen bai ---------- */
+function wireChips(){
+  var chips = document.querySelectorAll(".chip[data-lesson]");
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener("click", function(){ showLesson(Number(this.getAttribute("data-lesson"))); });
+  }
+}
+function showLesson(n){
+  var ls = document.querySelectorAll(".lesson");
+  for(var i=0;i<ls.length;i++) ls[i].setAttribute("data-active", Number(ls[i].getAttribute("data-lesson")) === n ? "true" : "false");
+  var chips = document.querySelectorAll(".chip[data-lesson]");
+  for(var j=0;j<chips.length;j++) chips[j].setAttribute("aria-selected", Number(chips[j].getAttribute("data-lesson")) === n ? "true" : "false");
+  if(n === 3) drawSection();
+}
+
+/* ---------- luyen tap ---------- */
+function renderQuiz(){
+  var host = document.getElementById("dsl-quiz");
+  if(!host) return;
+  var html = "";
+  for(var i=0;i<QUIZ.length;i++){
+    var it = QUIZ[i];
+    html += '<div class="q" data-q="'+i+'">';
+    html += '<div class="qhead"><span class="qtag">'+(TopicKey[it.topic]||it.topic)+'</span><span class="qtag">Câu '+(i+1)+'</span></div>';
+    html += '<p class="qstem" id="stem-'+i+'">'+it.q+'</p>';
+    html += '<div class="opts" role="group" aria-labelledby="stem-'+i+'">';
+    for(var k=0;k<it.options.length;k++){
+      html += '<button class="opt" type="button" data-q="'+i+'" data-o="'+k+'"><span class="key">'+"ABCD"[k]+'.</span><span>'+it.options[k]+'</span></button>';
+    }
+    html += '</div>';
+    html += '<div class="fb" id="fb-'+i+'" role="status"></div>';
+    html += '</div>';
+  }
+  host.innerHTML = html;
+  var opts = host.querySelectorAll(".opt");
+  for(var m=0;m<opts.length;m++){
+    opts[m].addEventListener("click", onPick);
+  }
+}
+function onPick(){
+  var qi = Number(this.getAttribute("data-q"));
+  if(state.picked[qi] !== undefined && state.picked[qi] !== null) return;
+  var oi = Number(this.getAttribute("data-o"));
+  state.picked[qi] = oi;
+  var it = QUIZ[qi];
+  var block = document.querySelector('.q[data-q="'+qi+'"]');
+  if(!block) return;
+  var btns = block.querySelectorAll(".opt");
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled = true;
+    var idx = Number(btns[i].getAttribute("data-o"));
+    if(idx === it.answer) btns[i].className = "opt is-right";
+    else if(idx === oi) btns[i].className = "opt is-wrong";
+    else btns[i].className = "opt";
+  }
+  var fb = document.getElementById("fb-"+qi);
+  if(fb){
+    var right = oi === it.answer;
+    fb.className = "fb " + (right ? "ok" : "bad");
+    fb.innerHTML = "<b>" + (right ? "Chính xác." : "Chưa đúng — đáp án là " + "ABCD"[it.answer] + ".") + "</b>" + it.explain;
+    fb.setAttribute("data-show","true");
+  }
+  updateQuizSummary();
+}
+function updateQuizSummary(){
+  var host = document.getElementById("dsl-ketqua");
+  if(!host) return;
+  var answered = 0;
+  for(var i=0;i<QUIZ.length;i++) if(state.picked[i] !== undefined && state.picked[i] !== null) answered++;
+  var done = answered === QUIZ.length;
+  var g = gradeQuiz(QUIZ, fillPicked());
+  host.innerHTML =
+    '<div class="stat"><div class="big">'+answered+'/'+QUIZ.length+'</div><div class="cap">Số câu đã trả lời</div></div>'+
+    '<div class="stat"><div class="big">'+(done ? nf(g.diem,1) : "—")+'</div><div class="cap">Điểm (đã làm tròn thang 10) '+(done ? "· đúng "+g.dung+" câu, sai "+g.sai+" câu" : "· làm hết 6 câu để thấy điểm")+'</div></div>'+
+    '<div class="stat"><div class="cap"><b>Số câu sai theo chủ đề</b><br>'+topicLines(g)+'</div></div>';
+  var msg = document.getElementById("chot-msg");
+  if(msg) msg.textContent = done
+    ? "Đã làm xong cả 6 câu — đúng " + g.dung + " câu, sai " + g.sai + " câu."
+    : "Bạn còn " + (QUIZ.length - answered) + " câu chưa trả lời.";
+}
+function fillPicked(){
+  var out = [];
+  for(var i=0;i<QUIZ.length;i++){ out.push(state.picked[i] === undefined ? -1 : state.picked[i]); }
+  return out;
+}
+function topicLines(g){
+  var s = "";
+  for(var k in g.theo){ if(Object.prototype.hasOwnProperty.call(g.theo,k)){
+    var tong = g.theo[k].tong, dat = g.theo[k].dat;
+    s += "• " + k + ": sai <b>" + (tong-dat) + "/" + tong + "</b><br>";
+  }}
+  return s || "—";
+}
+function resetQuiz(){
+  state.picked = [];
+  var fb = document.querySelectorAll(".fb");
+  for(var i=0;i<fb.length;i++){ fb[i].setAttribute("data-show","false"); fb[i].innerHTML=""; fb[i].className="fb"; }
+  var opts = document.querySelectorAll(".opt");
+  for(var j=0;j<opts.length;j++){
+    opts[j].disabled = false;
+    opts[j].className = "opt";
+  }
+  updateQuizSummary();
+}
+
+/* ---------- kho de ---------- */
+function renderPapers(){
+  var host = document.getElementById("dsl-papers");
+  if(!host) return;
+  var html = "";
+  for(var i=0;i<PAPERS.length;i++){
+    var p = PAPERS[i];
+    html += '<article class="paper" data-i="'+i+'" data-levels="'+paperLevelsAttr(p)+'">';
+    html += '<h4>'+p.ten+'</h4>';
+    html += '<p class="meta">'+p.thoiGian+' · '+p.sO+' câu · Trắc nghiệm '+p.tnTruan+' + Tự luận '+p.tlTruan+' · '+p.ghiChu+'</p>';
+    html += '<div class="tablewrap"><table class="matrix"><caption>Ma trận đề theo mức độ</caption>';
+    html += '<thead><tr><th scope="col">Mức độ</th><th scope="col" class="c">Số câu (tỉ lệ)</th></tr></thead><tbody>';
+    for(var k=0;k<LEVELS.length;k++){
+      var L = LEVELS[k], n = Number(p.muc[L.key] || 0);
+      html += '<tr><td>'+L.label+'</td><td class="c">'+(n ? n+" câu ("+p.tyle[L.key]+")" : "—")+'</td></tr>';
+    }
+    html += '</tbody></table></div>';
+    html += '<div class="rowbtns"><button class="btn ghost" type="button" data-de="'+i+'">Xem đặc tả</button></div>';
+    html += '<p class="spec vh" id="spec-'+i+'">'+p.dacTa+'</p>';
+    html += '</article>';
+  }
+  host.innerHTML = html;
+  var btns = host.querySelectorAll("[data-de]");
+  for(var m=0;m<btns.length;m++){
+    btns[m].addEventListener("click", function(){
+      var i = Number(this.getAttribute("data-de"));
+      var el = document.getElementById("spec-"+i);
+      if(!el) return;
+      var open = el.className.indexOf("vh") >= 0;
+      el.className = open ? "spec" : "spec vh";
+      this.textContent = open ? "Ẩn đặc tả" : "Xem đặc tả";
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  applyFilter("tatca");
+}
+function paperLevelsAttr(p){
+  var out = [];
+  for(var k=0;k<LEVELS.length;k++) if(Number(p.muc[LEVELS[k].key]||0) > 0) out.push(LEVELS[k].key);
+  return out.join(" ");
+}
+function applyFilter(level){
+  state.level = level;
+  var cards = document.querySelectorAll(".paper");
+  var shown = 0;
+  for(var i=0;i<cards.length;i++){
+    var has = (" "+cards[i].getAttribute("data-levels")+" ").indexOf(" "+level+" ") >= 0;
+    var vis = (level === "tatca") || has;
+    cards[i].className = vis ? "paper" : "paper is-hidden";
+    if(vis) shown++;
+  }
+  var chips = document.querySelectorAll(".fchip");
+  for(var j=0;j<chips.length;j++){
+    chips[j].setAttribute("aria-pressed", chips[j].getAttribute("data-level") === level ? "true" : "false");
+  }
+  var em = document.getElementById("dsl-trong");
+  var cnt = document.getElementById("dem-de");
+  if(cnt) cnt.textContent = "Đang hiện " + shown + "/" + PAPERS.length + " đề";
+  if(em) em.style.display = shown ? "none" : "block";
+}
+function wireFilters(){
+  var chips = document.querySelectorAll(".fchip");
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener("click", function(){ applyFilter(this.getAttribute("data-level")); });
+  }
+}
+
+function wireActions(){
+  var b = document.getElementById("btn-reset");
+  if(b) b.addEventListener("click", resetQuiz);
+}
+
+/* ---------- tien do + localStorage ---------- */
+function readStore(){
+  try{
+    var raw = window.localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function writeStore(obj){
+  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(obj)); return true; }
+  catch(e){ memory = obj; return false; }
+}
+function loadProgress(){
+  var s = readStore();
+  if(s && typeof s === "object"){ state.checked = s; }
+}
+function renderLessons(){
+  var host = document.getElementById("dsl-tienso");
+  if(!host) return;
+  var html = "";
+  for(var i=0;i<SLOTS.length;i++){
+    html += '<label class="pick" data-slot="'+SLOTS[i].id+'"><input type="checkbox" id="ck-'+SLOTS[i].id+'" data-slot="'+SLOTS[i].id+'"><span><b>'+SLOTS[i].label+'</b> — '+SLOTS[i].ten+'</span></label>';
+  }
+  host.innerHTML = html;
+}
+function renderProgress(){
+  var n = 0;
+  for(var i=0;i<SLOTS.length;i++){
+    var ck = document.getElementById("ck-"+SLOTS[i].id);
+    if(!ck) continue;
+    ck.checked = state.checked[SLOTS[i].id] === true;
+    var lab = ck.closest ? ck.closest(".pick") : null;
+    if(lab) lab.className = ck.checked ? "pick done" : "pick";
+    if(ck.checked) n++;
+  }
+  var p = percent(n, SLOTS.length);
+  var bar = document.getElementById("bar-tienso");
+  if(bar) bar.style.width = p + "%";
+  var holder = document.getElementById("bar-holder");
+  if(holder) holder.setAttribute("aria-valuenow", String(p));
+  var lab2 = document.getElementById("lab-tienso");
+  if(lab2) lab2.innerHTML = "Bạn đã đánh dấu <b>"+n+"/"+SLOTS.length+"</b> tiết — tiến độ <b>"+nf(p,1)+"%</b>";
+  var big = document.getElementById("pc-big");
+  if(big) big.textContent = nf(p,1) + "%";
+  var src = document.getElementById("luu-note");
+  if(src) src.textContent = readStore() ? "Tiến độ đã được lưu trên máy này bằng localStorage."
+      : (memory ? "Trình duyệt chặn localStorage — tiến độ chỉ giữ trong phiên này." : "Chưa có dữ liệu nào được lưu.");
+}
+function wireProgress(){
+  var boxes = document.querySelectorAll("input[data-slot]");
+  for(var i=0;i<boxes.length;i++){
+    boxes[i].addEventListener("change", function(){
+      var id = this.getAttribute("data-slot");
+      state.checked[id] = this.checked;
+      var saved = writeStore(state.checked);
+      if(!saved) memory = state.checked;
+      renderProgress();
+    });
+  }
+  var b1 = document.getElementById("btn-xoa");
+  if(b1) b1.addEventListener("click", function(){
+    state.checked = {}; memory = {};
+    try{ window.localStorage.removeItem(STORE_KEY); }catch(e){}
+    renderProgress();
+  });
+  var b2 = document.getElementById("btn-tatca");
+  if(b2) b2.addEventListener("click", function(){
+    for(var i=0;i<SLOTS.length;i++) state.checked[SLOTS[i].id] = true;
+    writeStore(state.checked);
+    renderProgress();
+  });
+}
+
+/* ---------- canvas: thiet dien ---------- */
+function wireCanvas(){
+  var sl = document.getElementById("sl-ct");
+  var cv = document.getElementById("cn-thietdien");
+  if(!cv) return;
+  if(window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ drawSection(); });
+    ro.observe(cv);
+  }
+  if(sl){
+    sl.addEventListener("input", function(){ drawSection(); });
+    sl.addEventListener("change", function(){ drawSection(); });
+  }
+  window.addEventListener("resize", function(){ drawSection(); });
+  drawSection();
+}
+function nf(v,d){ return v.toFixed(d).replace(".", ","); }
+function drawSection(){
+  var cv = document.getElementById("cn-thietdien");
+  var sl = document.getElementById("sl-ct");
+  if(!cv || !cv.getContext) return;
+  var t = sl ? (Number(sl.value) || 0) / 100 : 0.4;
+  var a = 6, h = 10;
+  var W = 420, H = 280;
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  if(!ctx) return;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,W,H);
+  var s = 19, ox = 140, oy = 230;
+  var P = solidPoints(a, h, t);
+  var pa = project(P.A,s,ox,oy), pb = project(P.B,s,ox,oy), pc = project(P.C,s,ox,oy);
+  var pa2 = project(P.A2,s,ox,oy), pb2 = project(P.B2,s,ox,oy), pc2 = project(P.C2,s,ox,oy);
+  var pm = project(P.M,s,ox,oy);
+  /* day duoi + mat ben */
+  poly(ctx,[pa,pb,pc], "#dfe8f3", "#14539a", 1.4);
+  poly(ctx,[pa,pb,pb2,pa2], "rgba(20,83,154,.10)", "#14539a", 1.4);
+  poly(ctx,[pa,pc,pc2,pa2], "rgba(20,83,154,.06)", "#14539a", 1.4);
+  /* canh bi che */
+  dash(ctx,pb,pc); dash(ctx,pc,pc2);
+  /* day tren */
+  poly(ctx,[pa2,pb2,pc2], "#f2f7fc", "#14539a", 1.6);
+  line(ctx,pa,pa2); line(ctx,pb,pb2);
+  /* thiet dien ABM */
+  poly(ctx,[pa,pb,pm], "rgba(27,107,58,.30)", "#1b6b3a", 2.6);
+  line(ctx,pa,pm); line(ctx,pb,pm);
+  /* nhan dinh */
+  label(ctx,"A",pa.x-16,pa.y+12,"#1b2532","700 13px");
+  label(ctx,"B",pb.x+6,pb.y+12,"#1b2532","700 13px");
+  label(ctx,"C",pc.x-4,pc.y+18,"#42526b","700 13px");
+  label(ctx,"A′",pa2.x-18,pa2.y+4,"#1b2532","700 13px");
+  label(ctx,"B′",pb2.x+6,pb2.y+4,"#1b2532","700 13px");
+  label(ctx,"C′",pc2.x+2,pc2.y-6,"#42526b","700 13px");
+  label(ctx,"M",pm.x+8,pm.y+4,"#1b6b3a","700 14px");
+  var po={x:(pa.x+pb.x)/2,y:(pa.y+pb.y)/2};
+  ctx.fillStyle="#42526b"; ctx.beginPath(); ctx.arc(po.x,po.y,2.2,0,6.3); ctx.fill();
+  label(ctx,"O",po.x-4,po.y+16,"#42526b","700 12px");
+  dash(ctx,po,pm);
+  label(ctx,"a = 6 cm",po.x-26,Math.max(pa.y,pb.y)+26,"#0e3b70","12px");
+  /* mui ten chi chieu cao ben trai */
+  ctx.strokeStyle="#a12222"; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(52,pa2.y); ctx.lineTo(52,pa.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(52,pa2.y); ctx.lineTo(48,pa2.y+9); ctx.lineTo(56,pa2.y+9); ctx.closePath(); ctx.fillStyle="#a12222"; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(52,pa.y); ctx.lineTo(48,pa.y-9); ctx.lineTo(56,pa.y-9); ctx.closePath(); ctx.fill();
+  label(ctx,"h = 10 cm",6,(pa2.y+pa.y)/2+4,"#a12222","700 12px");
+  /* bang so ben phai */
+  var S = sectionArea(a,h,t);
+  panel(ctx, 232, 26, 178, "#0e3b70", [
+    "Thiết diện ABM",
+    "AB = " + nf(a,1) + " cm",
+    "CM = " + nf(S.t*h,1) + " cm",
+    "OM = " + nf(S.mid,2) + " cm",
+    "S(ABM) = " + nf(S.area,2) + " cm²",
+    "V lăng trụ = " + nf(Math.sqrt(3)/4*a*a*h,1) + " cm³"
+  ]);
+  var out = document.getElementById("read-thetich");
+  if(out){
+    out.innerHTML = "Mặt phẳng cắt qua cạnh đáy AB và điểm M trên cạnh bên qua C với CM = <b>"+nf(S.t*h,1)+" cm</b>."+
+      " Thiết diện là tam giác ABM có AB = <b>"+nf(a,1)+" cm</b>, đường cao OM của tam giác ABM bằng "+
+      nf(S.mid,2)+" cm, diện tích <b>"+nf(S.area,2)+" cm²</b>. Kéo thanh trượt để thấy diện tích tăng dần khi M lên cao.";
+  }
+  var pv = document.getElementById("val-t");
+  if(pv) pv.textContent = "t = " + (t*100).toFixed(0) + "% chiều cao";
+}
+function panel(ctx,x,y,w,ink,lines){
+  var hgt = lines.length*20 + 14;
+  ctx.fillStyle="#f7f9fb"; ctx.strokeStyle="#c9d3e0"; ctx.lineWidth=1;
+  ctx.fillRect(x,y,w,hgt); ctx.strokeRect(x,y,w,hgt);
+  ctx.fillStyle="#1b6b3a"; ctx.fillRect(x+10,y+14,10,10);
+  for(var i=0;i<lines.length;i++){
+    ctx.font = (i===0 ? "700 13px " : "12px ") + FONT;
+    ctx.fillStyle = (i===0 ? ink : "#1b2532");
+    ctx.fillText(lines[i], x + (i===0 ? 26 : 10), y + 22 + i*20);
+  }
+}
+var FONT = "-apple-system, 'Times New Roman', 'Segoe UI', sans-serif";
+function poly(ctx,pts,fill,stroke,w){
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for(var i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.lineWidth = w; ctx.strokeStyle = stroke; ctx.stroke();
+}
+function line(ctx,p,q){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.lineWidth=1.7; ctx.strokeStyle="#14539a"; ctx.stroke(); }
+function dash(ctx,p,q){ ctx.beginPath(); ctx.setLineDash([5,4]); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.lineWidth=1.3; ctx.strokeStyle="#6b7a90"; ctx.stroke(); ctx.setLineDash([]); }
+function label(ctx,s,x,y,color,font){ ctx.font=(font||"13px")+" "+FONT; ctx.fillStyle=color||"#1b2532"; ctx.fillText(s,x,y); }
+
+/* == Noi dung = = */
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+
+globalThis.Toan8Mau = { sectionArea:sectionArea, project:project, solidPoints:solidPoints, percent:percent, gradeQuiz:gradeQuiz, filterPapers:filterPapers, QUIZ:QUIZ, PAPERS:PAPERS };
+})();
+</script>
+</body>
+</html>

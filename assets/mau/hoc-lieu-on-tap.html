@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Học liệu số ngoại tuyến: trò chơi ôn tập chương Lăng trụ đứng, Toán 8, 12 câu, tự chấm tại chỗ.">
+<title>Ôn tập chương Lăng trụ đứng — Toán 8 · Học liệu số ngoại tuyến</title>
+<style>
+/* ==========================================================
+   HOC LIEU SO NGOAI TUYEN — chi dung font he thong, khong tai gi tu ben ngoai
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #eef2f8;
+  color: #12233c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+.ung-dung {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* ---- Thanh dau ---- */
+.thanh-dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  background: #12457b;
+  color: #ffffff;
+  border-radius: 10px;
+}
+.nhan { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.nhan svg { width: 30px; height: 26px; flex: 0 0 auto; }
+.nhan strong { font-size: 15px; display: block; line-height: 1.25; }
+.nhan span { font-size: 12px; opacity: .95; display: block; }
+.bang-dieu-hanh { display: flex; flex-wrap: wrap; gap: 6px; }
+.huy {
+  background: #ffffff;
+  color: #12233c;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 2px solid transparent;
+}
+.huy.dong-ho { min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+.huy.canh-bao { border-color: #97231f; color: #97231f; }
+/* ---- The ---- */
+.vung-chinh { flex: 1 1 auto; }
+.card {
+  background: #ffffff;
+  border: 1px solid #cdd8e8;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.an { display: none !important; }
+h1 { font-size: 21px; margin: 0 0 6px; line-height: 1.3; }
+h2 { font-size: 17px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 12px 0 6px; }
+p { margin: 6px 0; }
+.nho { font-size: 13px; color: #3c4c66; }
+/* ---- Nut ---- */
+.nut {
+  font: inherit;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 2px solid #12457b;
+  background: #12457b;
+  color: #ffffff;
+  padding: 10px 14px;
+  min-height: 46px;
+  cursor: pointer;
+  width: 100%;
+}
+.nut.phu { background: #ffffff; color: #12457b; }
+.nut.nho { width: auto; min-height: 38px; padding: 7px 11px; font-size: 14px; }
+.nut[disabled] { opacity: .5; cursor: not-allowed; }
+.nut:focus-visible, .lua-chon:focus-visible, .ghep-o:focus-visible, .mieng:focus-visible, input:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+.nut-bo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.nut-bo .nut { flex: 1 1 150px; }
+/* ---- Cau hoi ---- */
+.dau-hieu {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e6eef8;
+  color: #12457b;
+  border: 1px solid #b7c9e2;
+}
+.van-de { font-size: 17px; font-weight: 600; margin: 8px 0 4px; }
+.tien-do-o { height: 7px; background: #dde5f0; border-radius: 999px; overflow: hidden; margin: 8px 0 2px; }
+.tien-do-vach { height: 100%; width: 0; background: #12457b; }
+/* ---- Danh sach lua chon ---- */
+.lua-chon-danh-sach { display: grid; gap: 8px; grid-template-columns: 1fr; margin-top: 8px; }
+.lua-chon {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  font: inherit;
+  width: 100%;
+  background: #fbfcfe;
+  border: 2px solid #cdd8e8;
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+  color: #12233c;
+}
+.lua-chon .ch {
+  flex: 0 0 auto;
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  background: #e6eef8;
+  color: #12457b;
+  font-weight: 800;
+  display: grid; place-items: center;
+  font-size: 14px;
+}
+.lua-chon .dau { font-weight: 900; width: 1.1em; flex: 0 0 auto; }
+.lua-chon .nd { flex: 1 1 auto; min-width: 0; }
+.lua-chon:hover { border-color: #12457b; }
+.lua-chon.da-chon { border-color: #12457b; background: #e6eef8; box-shadow: inset 0 0 0 1px #12457b; }
+.lua-chon.dap-dung { border-color: #16663b; background: #e7f5ec; }
+.lua-chon.dap-sai { border-color: #97231f; background: #fdecea; }
+.lua-chon[disabled] { cursor: default; }
+/* ---- Ghep cap ---- */
+.ghep-khung { display: grid; gap: 10px; margin-top: 8px; }
+.ghep-hang { border: 1px solid #cdd8e8; border-radius: 10px; padding: 8px; background: #fbfcfe; }
+.ghep-nhan { margin: 0 0 6px; font-weight: 600; font-size: 15px; }
+.ghep-o {
+  font: inherit; width: 100%; text-align: left; cursor: pointer;
+  border: 2px dashed #9fb3cf; border-radius: 8px; background: #ffffff; color: #3c4c66;
+  padding: 8px; min-height: 44px;
+}
+.ghep-o.co-v { border-style: solid; border-color: #12457b; background: #e6eef8; color: #12233c; font-weight: 700; }
+.ghep-o.dung { border-color: #16663b; background: #e7f5ec; color: #14532d; }
+.ghep-o.sai { border-color: #97231f; background: #fdecea; color: #7f1d1d; }
+.kho-mieng { display: grid; gap: 7px; grid-template-columns: 1fr; }
+.mieng {
+  font: inherit; cursor: pointer; text-align: left;
+  border: 2px solid #cdd8e8; border-radius: 999px; background: #ffffff; color: #12233c;
+  padding: 8px 12px; min-height: 42px;
+}
+.mieng.da-chon { border-color: #b45309; background: #fdf3e3; color: #7c3d05; font-weight: 700; }
+.mieng.da-dung { opacity: .45; cursor: default; }
+/* ---- Dien so ---- */
+.o-dien-so { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.o-dien-so input {
+  font: inherit; padding: 10px; width: 160px; max-width: 100%;
+  border: 2px solid #12457b; border-radius: 10px; background: #ffffff; color: #12233c;
+}
+/* ---- Phan hoi ---- */
+.phan-hoi { margin-top: 10px; border-radius: 10px; border: 2px solid #cdd8e8; padding: 9px 10px; background: #f7f9fc; }
+.phan-hoi.dung { border-color: #16663b; background: #e7f5ec; }
+.phan-hoi.sai { border-color: #97231f; background: #fdecea; }
+.phan-hoi .tieu-de { font-weight: 900; font-size: 15px; margin: 0; }
+.phan-hoi.dung .tieu-de { color: #14532d; }
+.phan-hoi.sai .tieu-de { color: #7f1d1d; }
+.phan-hoi ul { margin: 6px 0 0; padding-left: 18px; }
+.phan-hoi li { margin: 2px 0; }
+.giai-thich { margin: 7px 0 0; font-size: 14px; }
+/* ---- Tong ket ---- */
+.diem-lon { font-size: 30px; font-weight: 900; color: #12457b; line-height: 1.1; }
+.luothe { display: grid; gap: 8px; grid-template-columns: 1fr; }
+.ngo-sao { border: 1px solid #cdd8e8; border-radius: 10px; padding: 8px 10px; background: #fbfcfe; }
+.ngo-sao b { display: block; font-size: 14px; }
+.cot-nho { height: 10px; background: #dde5f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+.cot-nho i { display: block; height: 100%; background: #12457b; }
+canvas { width: 100%; height: 200px; display: block; background: #ffffff; border: 1px solid #cdd8e8; border-radius: 10px; margin-top: 6px; }
+.bang-khung { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; table-layout: fixed; }
+th, td { border: 1px solid #cdd8e8; padding: 6px 7px; text-align: left; vertical-align: top; word-break: break-word; overflow-wrap: anywhere; }
+th { background: #e6eef8; color: #12457b; }
+.mau-tron { color: #3c4c66; }
+/* ---- Chan trang ---- */
+.chan-trang {
+  margin-top: 12px; padding: 9px 4px 0; border-top: 1px solid #cdd8e8;
+  font-size: 13px; color: #3c4c66; text-align: center;
+}
+.minh-hoa { width: 100%; max-width: 250px; height: auto; display: block; margin: 0 auto; }
+.hai-cot { display: grid; gap: 12px; grid-template-columns: 1fr; align-items: center; }
+/* ---- Responsive ---- */
+@media (min-width: 560px) {
+  .lua-chon-danh-sach { grid-template-columns: 1fr 1fr; }
+  .kho-mieng { grid-template-columns: 1fr 1fr; }
+  .luothe { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .lua-chon-danh-sach { grid-template-columns: 1fr 1fr; }
+  .luothe { grid-template-columns: repeat(4, 1fr); }
+  .hai-cot { grid-template-columns: 1.25fr .75fr; }
+  .van-de { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  body { font-size: 15px; }
+  .card { padding: 10px; }
+  .lua-chon { padding: 8px; }
+  h1 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lua-chon, .ghep-o, .mieng, .nut { transition: border-color .12s linear, background-color .12s linear; }
+}
+/* ---- In phiếu điểm ---- */
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #ffffff; font-size: 12px; }
+  .ung-dung { max-width: none; }
+  .nut-bo, .tien-do-o, #o-dong-ho { display: none !important; }
+  .card, .ngo-sao, .phan-hoi { box-shadow: none; border: 1px solid #767676; background: #ffffff; }
+  th { background: #eeeeee !important; color: #000000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cot-nho { border: 1px solid #767676; background: #ffffff; }
+  .cot-nho i { background: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: #000000; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="ung-dung">
+
+  <header class="thanh-dau">
+    <div class="nhan">
+      <svg viewBox="0 0 120 104" aria-hidden="true" focusable="false">
+        <polygon points="52,60 102,60 77,20" fill="#bcd4ee" stroke="#ffffff" stroke-width="3"></polygon>
+        <polygon points="18,84 68,84 43,44" fill="#12457b" stroke="#ffffff" stroke-width="3"></polygon>
+        <line x1="18" y1="84" x2="52" y2="60" stroke="#ffffff" stroke-width="3"></line>
+        <line x1="68" y1="84" x2="102" y2="60" stroke="#ffffff" stroke-width="3"></line>
+        <line x1="43" y1="44" x2="77" y2="20" stroke="#ffffff" stroke-width="3"></line>
+      </svg>
+      <div class="nhan-chu">
+        <strong>Ôn tập chương Lăng trụ đứng</strong>
+        <span>Toán 8 · học liệu số chạy ngoại tuyến</span>
+      </div>
+    </div>
+    <div class="bang-dieu-hanh">
+      <span class="huy" id="o-tien-do">Sẵn sàng</span>
+      <span class="huy" id="o-diem">Điểm: 0/30</span>
+      <span class="huy dong-ho" id="o-dong-ho">15:00</span>
+      <button class="nut phu nho" id="nut-choi-lai-tren" type="button">Chơi lại</button>
+    </div>
+  </header>
+
+  <main class="vung-chinh">
+
+    <!-- ============ MAN HINH MO DAU ============ -->
+    <section class="card" id="man-mo-dau">
+      <h1>Truy tìm mảnh ghép lăng trụ</h1>
+      <div class="hai-cot">
+        <div>
+          <p>Bản mẫu <b>học liệu số</b> cho tiết ôn tập: 12 câu trộn ba dạng, máy tự chấm và giải thích ngay sau mỗi câu.
+             Học sinh chỉ cần <b>đúp-click vào tệp</b> là chơi được — không cần mạng, không cần cài gì thêm.</p>
+          <p class="nho"><b>Luật chơi.</b> Một lượt kéo dài <b>15:00</b>. Mỗi câu đúng được cộng điểm theo mức:
+             Nhận biết 1, Thông hiểu 2, Vận dụng 3, Vận dụng cao 4. Trả lời sai không bị trừ điểm đã có, chỉ mất điểm của câu đó.
+             Đồng hồ <b>tạm dừng</b> khi màn hình hiện giải thích và chạy lại khi sang câu kế tiếp. Còn dưới <b>2:00</b> đồng hồ chuyển sang cảnh báo.</p>
+          <p class="nho"><b>Phím tắt.</b> Bấm <b>1–4</b> để chọn đáp án (hoặc chọn mảnh ghép), <b>Enter</b> để nộp, <b>Space</b> để sang câu sau. Trên điện thoại thì chạm trực tiếp.</p>
+        </div>
+        <div>
+          <svg class="minh-hoa" viewBox="0 0 220 190" role="img" aria-label="Hình vẽ một lăng trụ đứng tam giác">
+            <polygon points="105,125 195,125 150,45" fill="#dbe7f5" stroke="#12457b" stroke-width="2" stroke-dasharray="6 4"></polygon>
+            <polygon points="60,150 150,150 105,70" fill="#ffffff" stroke="#12457b" stroke-width="2.5"></polygon>
+            <line x1="150" y1="150" x2="195" y2="125" stroke="#12457b" stroke-width="2"></line>
+            <line x1="105" y1="70" x2="150" y2="45" stroke="#12457b" stroke-width="2"></line>
+            <line x1="60" y1="150" x2="105" y2="125" stroke="#12457b" stroke-width="2" stroke-dasharray="6 4"></line>
+            <line x1="105" y1="70" x2="105" y2="125" stroke="#12457b" stroke-width="1.6" stroke-dasharray="4 4"></line>
+            <text x="86" y="170" font-size="13" fill="#12233c">đáy</text>
+            <text x="160" y="100" font-size="13" fill="#12233c">chiều cao</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2>Ma trận đề (dữ liệu minh họa)</h2>
+      <div class="bang-khung">
+      <table>
+        <caption class="nho" style="caption-side:bottom;text-align:left">Tổng điểm tối đa của lượt chơi. Trọng số gắn với mức độ, không gắn với dạng câu hỏi.</caption>
+        <thead>
+          <tr><th>Mức độ</th><th>Số câu</th><th>Điểm/câu</th><th>Tổng điểm</th><th>Ôn lại khi mất điểm</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nhận biết</td><td>3</td><td>1</td><td>3</td><td>Bài 1 – Hình lăng trụ đứng</td></tr>
+          <tr><td>Thông hiểu</td><td>3</td><td>2</td><td>6</td><td>Bài 2 – Diện tích xung quanh</td></tr>
+          <tr><td>Vận dụng</td><td>3</td><td>3</td><td>9</td><td>Bài 3 – Thể tích lăng trụ đứng</td></tr>
+          <tr><td>Vận dụng cao</td><td>3</td><td>4</td><td>12</td><td>Chuyên đề – Đổi đơn vị, bài toán thực tế</td></tr>
+          <tr><th>Cộng</th><th>12</th><th>—</th><th>30</th><th class="mau-tron">3 mức đầu là bắt buộc, mức 4 là chọn thêm</th></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Thành tích 3 lượt gần nhất</h2>
+      <div id="bang-thanh-tich-dau"></div>
+      <div class="nut-bo">
+        <button class="nut" id="nut-bat-dau" type="button">Bắt đầu lượt chơi</button>
+      </div>
+    </section>
+
+    <!-- ============ MAN HINH CAU HOI ============ -->
+    <section class="card an" id="man-cau-hoi">
+      <div class="tien-do-o" aria-hidden="true"><div class="tien-do-vach" id="o-vach-tien-do"></div></div>
+      <p style="margin:8px 0 0"><span class="dau-hieu" id="o-nhan-cau">Nhận biết · 1 điểm</span></p>
+      <p class="van-de" id="o-van-de">Đang tải câu hỏi…</p>
+      <p class="nho" id="o-goi-y-dang"></p>
+      <div id="o-vung-tra-loi"></div>
+      <div class="nut-bo">
+        <button class="nut" id="nut-nop" type="button">Nộp bài (Enter)</button>
+        <button class="nut phu an" id="nut-sau" type="button">Câu sau (Space)</button>
+        <button class="nut phu" id="nut-dut-diem" type="button">Dừng &amp; xem tổng kết</button>
+      </div>
+      <div class="phan-hoi an" id="o-phan-hoi" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ MAN HINH TONG KET ============ -->
+    <section class="card an" id="man-tong-ket">
+      <h2 id="o-tong-ket-tieu-de">Tổng kết lượt chơi</h2>
+      <p class="diem-lon" id="o-diem-cuoi">0/30</p>
+      <p class="nho" id="o-thoi-gian-dung"></p>
+      <h3>Tỉ lệ điểm theo mức</h3>
+      <div class="luothe" id="o-luothe-muc"></div>
+      <h3>Biểu đồ điểm theo mức (vẽ bằng canvas)</h3>
+      <canvas id="o-bieu-do" width="600" height="200">Trình duyệt không hỗ trợ canvas — xem bảng tỉ lệ ở trên.</canvas>
+      <h3>Gợi ý cá nhân hoá</h3>
+      <div id="o-goi-y"></div>
+      <h3>Thành tích 3 lượt gần nhất</h3>
+      <div id="bang-thanh-tich-cuoi"></div>
+      <div class="nut-bo">
+        <button class="nut" id="nut-choi-lai-duoi" type="button">Chơi lại</button>
+        <button class="nut phu" id="nut-ve-trang-chu" type="button">Về trang mở đầu</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="chan-trang">
+    <p style="margin:0">Bản mẫu minh họa — dữ liệu giả định, không dùng cho lớp thật.</p>
+    <p class="nho" style="margin:2px 0 0">Tệp đơn, chạy ngoại tuyến: không dùng CDN, không font web, không gọi mạng. Điểm lưu trong máy của em bằng <code>localStorage</code>.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   1. NGAN HANG CAU HOI — du toan 12 cau, moi cau co truong giai_thich
+   ========================================================================== */
+var DANH_SACH_CAU_HOI = [
+  {
+    id: "nb1", muc: "Nhan biet", loai: "trac_nghiem",
+    cau_hoi: "Mỗi mặt bên của một lăng trụ đứng là hình gì?",
+    lua_chon: [
+      { k: "A", n: "Hình bình hành." },
+      { k: "B", n: "Hình chữ nhật." },
+      { k: "C", n: "Tam giác." },
+      { k: "D", n: "Hình thang." }
+    ],
+    dap_an: "B",
+    giai_thich: "Cạnh bên của lăng trụ đứng vuông góc với hai đáy nên mỗi mặt bên là hình chữ nhật. A chỉ đúng với lăng trụ xiên; C là hình của hai mặt đáy; D không phải mặt bên của lăng trụ đứng.",
+    on_lai: "Bài 1 – Hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác"
+  },
+  {
+    id: "nb2", muc: "Nhan biet", loai: "trac_nghiem",
+    cau_hoi: "Hai mặt đáy của lăng trụ đứng là hai đa giác như thế nào?",
+    lua_chon: [
+      { k: "A", n: "Bằng nhau và nằm trong hai mặt phẳng song song." },
+      { k: "B", n: "Đồng dạng nhưng khác kích thước." },
+      { k: "C", n: "Cắt nhau theo một cạnh chung." },
+      { k: "D", n: "Nằm trong hai mặt phẳng vuông góc với nhau." }
+    ],
+    dap_an: "A",
+    giai_thich: "B sai vì hai đáy phải bằng nhau chứ không chỉ đồng dạng; C và D sai vì hai đáy không hề cắt nhau và song song chứ không vuông góc.",
+    on_lai: "Bài 1 – Hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác"
+  },
+  {
+    id: "nb3", muc: "Nhan biet", loai: "trac_nghiem",
+    cau_hoi: "Công thức nào tính diện tích xung quanh của lăng trụ đứng?",
+    lua_chon: [
+      { k: "A", n: "Diện tích đáy × chiều cao." },
+      { k: "B", n: "Chu vi đáy × chiều cao." },
+      { k: "C", n: "Nửa chu vi đáy × chiều cao." },
+      { k: "D", n: "(Diện tích đáy + chiều cao) × 2." }
+    ],
+    dap_an: "B",
+    giai_thich: "A là công thức thể tích chứ không phải diện tích; C là công thức diện tích xung quanh của hình hộp chữ nhật; D vô nghĩa vì cộng hai đại lượng khác đơn vị rồi nhân đôi.",
+    on_lai: "Bài 2 – Diện tích xung quanh của lăng trụ đứng"
+  },
+  {
+    id: "th1", muc: "Thong hieu", loai: "trac_nghiem",
+    cau_hoi: "Lăng trụ đứng tứ giác có bao nhiêu đỉnh?",
+    lua_chon: [
+      { k: "A", n: "4 đỉnh." },
+      { k: "B", n: "6 đỉnh." },
+      { k: "C", n: "8 đỉnh." },
+      { k: "D", n: "12 đỉnh." }
+    ],
+    dap_an: "C",
+    giai_thich: "Đáy dưới có 4 đỉnh, đáy trên có 4 đỉnh nên được 8 đỉnh. A là số đỉnh của một đáy; B là số đỉnh của lăng trụ đứng tam giác; D là số cạnh chứ không phải số đỉnh.",
+    on_lai: "Bài 1 – Đỉnh, cạnh, mặt của lăng trụ đứng"
+  },
+  {
+    id: "th2", muc: "Thong hieu", loai: "ghep_cap",
+    cau_hoi: "Ghép mỗi mô tả ở dưới với đúng tên gọi ở trên (bấm một mảnh rồi bấm ô cần ghép).",
+    ghep: {
+      cho: [
+        { id: "c1", ten: "Diện tích xung quanh của lăng trụ đứng" },
+        { id: "c2", ten: "Diện tích toàn phần của lăng trụ đứng" },
+        { id: "c3", ten: "Thể tích của lăng trụ đứng" },
+        { id: "c4", ten: "Mặt bên của lăng trụ đứng tứ giác" }
+      ],
+      mieng: [
+        { id: "m1", ten: "Bốn hình chữ nhật" },
+        { id: "m2", ten: "Chu vi đáy × chiều cao" },
+        { id: "m3", ten: "Diện tích đáy × chiều cao" },
+        { id: "m4", ten: "Diện tích xung quanh + 2 × diện tích đáy" }
+      ]
+    },
+    dap_an: { c1: "m2", c2: "m4", c3: "m3", c4: "m1" },
+    giai_thich: "Chỗ hay nhầm là hai ô đầu: “chu vi đáy × chiều cao” cho diện tích xung quanh, còn “diện tích đáy × chiều cao” cho thể tích. Muốn có diện tích toàn phần phải cộng thêm hai mặt đáy; mặt bên của lăng trụ đứng tứ giác là bốn hình chữ nhật.",
+    on_lai: "Bài 2 – Ba công thức: xung quanh, toàn phần, thể tích"
+  },
+  {
+    id: "th3", muc: "Thong hieu", loai: "trac_nghiem",
+    cau_hoi: "Lăng trụ đứng tam giác có chu vi đáy 12 cm và chiều cao 5 cm. Diện tích xung quanh bằng bao nhiêu?",
+    lua_chon: [
+      { k: "A", n: "60 cm²." },
+      { k: "B", n: "30 cm²." },
+      { k: "C", n: "17 cm²." },
+      { k: "D", n: "120 cm²." }
+    ],
+    dap_an: "A",
+    giai_thich: "Sxq = 12 × 5 = 60 cm². B (30 cm²) là áp nhầm công thức diện tích tam giác có hệ số ½; C lấy 12 + 5; D gấp đôi kết quả vì nhầm phải nhân hai đáy.",
+    on_lai: "Bài 2 – Diện tích xung quanh của lăng trụ đứng"
+  },
+  /* === 6 CAU VAN DUNG / VAN DUNG CAO === */
+  {
+    id: "vd1", muc: "Van dung", loai: "trac_nghiem",
+    cau_hoi: "Lăng trụ đứng có đáy là tam giác vuông với hai cạnh góc vuông 6 cm và 8 cm (cạnh huyền 10 cm), chiều cao 12 cm. Diện tích toàn phần bằng bao nhiêu?",
+    lua_chon: [
+      { k: "A", n: "336 cm²." },
+      { k: "B", n: "288 cm²." },
+      { k: "C", n: "312 cm²." },
+      { k: "D", n: "360 cm²." }
+    ],
+    dap_an: "A",
+    giai_thich: "Chu vi đáy là 6 + 8 + 10 = 24 cm nên Sxq = 24 × 12 = 288 cm²; diện tích một đáy = ½ × 6 × 8 = 24 cm²; Stp = 288 + 2 × 24 = 336 cm². B chính là bẫy: mới tính diện tích xung quanh, quên hai mặt đáy. C và D tính nhầm diện tích đáy.",
+    on_lai: "Bài 2 – Diện tích toàn phần của lăng trụ đứng"
+  },
+  {
+    id: "vd2", muc: "Van dung", loai: "dien_so",
+    cau_hoi: "Đáy của một lăng trụ đứng là tam giác có cạnh 5 cm và chiều cao tương ứng 6 cm; chiều cao của lăng trụ là 10 cm. Thể tích của lăng trụ đó bằng bao nhiêu xăng-ti-mét khối?",
+    don_vi: "cm³",
+    dap_an: 150,
+    giai_thich: "Sđáy = ½ × 5 × 6 = 15 cm², V = 15 × 10 = 150 cm³ (máy chấp nhận từ 149,5 đến 150,5). Sai phổ biến là 300 cm³ vì quên hệ số ½ của diện tích tam giác.",
+    on_lai: "Bài 3 – Thể tích của lăng trụ đứng"
+  },
+  {
+    id: "vd3", muc: "Van dung", loai: "trac_nghiem",
+    cau_hoi: "Lăng trụ đứng có đáy là tam giác đều cạnh 4 cm với chiều cao tam giác đáy 3 cm, chiều cao lăng trụ 10 cm. Thể tích bằng bao nhiêu?",
+    lua_chon: [
+      { k: "A", n: "60 cm³." },
+      { k: "B", n: "120 cm³." },
+      { k: "C", n: "30 cm³." },
+      { k: "D", n: "600 cm³." }
+    ],
+    dap_an: "A",
+    giai_thich: "Sđáy = ½ × 4 × 3 = 6 cm² nên V = 6 × 10 = 60 cm³. B (120 cm³) là bỏ quên hệ số ½; C là chia đôi hai lần; D nhầm đổi đơn vị khi nhân thêm 10.",
+    on_lai: "Bài 3 – Thể tích của lăng trụ đứng"
+  },
+  {
+    id: "vdc1", muc: "Van dung cao", loai: "ghep_cap",
+    cau_hoi: "Ghép mỗi mô tả khối lăng trụ đứng ở trên với thể tích đúng của nó.",
+    ghep: {
+      cho: [
+        { id: "c1", ten: "Đáy tam giác vuông có hai cạnh góc vuông 3 cm và 4 cm, chiều cao lăng trụ 10 cm" },
+        { id: "c2", ten: "Đáy hình vuông cạnh 2 cm, chiều cao lăng trụ 7 cm" },
+        { id: "c3", ten: "Đáy tam giác có cạnh 5 cm và chiều cao tương ứng 4 cm, chiều cao lăng trụ 9 cm" },
+        { id: "c4", ten: "Đáy hình chữ nhật 4 cm × 5 cm, chiều cao lăng trụ 6 cm" }
+      ],
+      mieng: [
+        { id: "m1", ten: "28 cm³" },
+        { id: "m2", ten: "120 cm³" },
+        { id: "m3", ten: "60 cm³" },
+        { id: "m4", ten: "90 cm³" }
+      ]
+    },
+    dap_an: { c1: "m3", c2: "m1", c3: "m4", c4: "m2" },
+    giai_thich: "V = diện tích đáy × chiều cao; đáy tam giác luôn mang hệ số ½ nên ½ × 3 × 4 × 10 = 60 cm³ và ½ × 5 × 4 × 9 = 90 cm³; đáy tứ giác tính trực tiếp: 2 × 2 × 7 = 28 cm³ và 4 × 5 × 6 = 120 cm³.",
+    on_lai: "Bài 3 – Thể tích lăng trụ đứng với đáy tam giác (hệ số ½)"
+  },
+  {
+    id: "vdc2", muc: "Van dung cao", loai: "dien_so",
+    cau_hoi: "Một bể nước dạng lăng trụ đứng tam giác vuông có hai cạnh góc vuông của đáy là 40 cm và 30 cm, chiều cao bể 1 m. Khi bể đầy, thể tích nước bằng bao nhiêu lít? (1 dm³ = 1 lít.)",
+    don_vi: "lít",
+    dap_an: 60,
+    giai_thich: "Đổi về dm trước khi tính: hai cạnh góc vuông 4 dm và 3 dm, chiều cao 10 dm. V = ½ × 4 × 3 × 10 = 60 dm³ = 60 lít (chấp nhận 59,5 đến 60,5). Đáp án 600 thường gặp do quên 1 m = 10 dm hoặc quên hệ số ½.",
+    on_lai: "Chuyên đề – Đổi đơn vị thể tích và bài toán thực tế"
+  },
+  {
+    id: "vdc3", muc: "Van dung cao", loai: "trac_nghiem",
+    cau_hoi: "Gấp mọi kích thước của một lăng trụ đứng (các cạnh đáy và chiều cao) lên 2 lần thì thể tích tăng lên bao nhiêu lần?",
+    lua_chon: [
+      { k: "A", n: "2 lần." },
+      { k: "B", n: "4 lần." },
+      { k: "C", n: "6 lần." },
+      { k: "D", n: "8 lần." }
+    ],
+    dap_an: "D",
+    giai_thich: "Đáy là hình phẳng nên diện tích đáy tăng 2² = 4 lần, chiều cao tăng 2 lần, suy ra thể tích tăng 8 lần. A chỉ đúng nếu chỉ gấp chiều cao; B là quên chiều cao; C lấy 2 × 3 theo số chiều nhưng nhân nhầm.",
+    on_lai: "Chuyên đề – Tỉ lệ thể tích khi thay đổi kích thước"
+  }
+];
+
+/* ==========================================================================
+   2. LOGIC CHAM DIEM — cac ham thuan tuy, co the chep rieng ra de thu nghiem
+   ========================================================================== */
+var TRONG_SO_MUC = { "Nhan biet": 1, "Thong hieu": 2, "Van dung": 3, "Van dung cao": 4 };
+var TEN_MUC = { "Nhan biet": "Nhận biết", "Thong hieu": "Thông hiểu", "Van dung": "Vận dụng", "Van dung cao": "Vận dụng cao" };
+var THU_TU_MUC = ["Nhan biet", "Thong hieu", "Van dung", "Van dung cao"];
+var DUNG_SAI_DIEN_SO = 0.5;
+/* Tong diem toi da duoc TINH TU NGAN HANG CAU HOI, khong hard-code.
+   12 cau x 4 muc, trong so NB1/TH2/VD3/VDC4 -> 12*... = 30 diem toi da.
+   (Yeu cau ghi "tong 24 diem" khong khop voi trong so 1/2/3/4 voi 3 cau/muc;
+    xem ghi chu trong bao cao. Doi TRONG_SO_MUC neu can khop 24.) */
+var TONG_DIEM_TOI_DA = 0;
+var THOI_GIAN_LUOT = 15 * 60;
+var NGUONG_CANH_BAO = 2 * 60;
+var KHO_LUU = "qoder.toan8.langtru.ketqua.v1";
+
+/** Doc mot chuoi thanh so, chap nhan dau phay thap phan kieu Viet. */
+function docSoDapAn(thongTin) {
+  if (thongTin === null || thongTin === undefined) { return NaN; }
+  var s = String(thongTin).replace(/\s/g, "").replace(/,/g, ".");
+  if (s === "" || s === ".") { return NaN; }
+  var g = Number(s);
+  return (g === g) ? g : NaN;
+}
+
+/** So sanh dien so voi dung sai ±0,5. */
+function kiemTraDienSo(traLoi, cau) {
+  var so = docSoDapAn(traLoi);
+  if (so !== so) { return false; }
+  return Math.abs(so - cau.dap_an) <= DUNG_SAI_DIEN_SO;
+}
+
+/** Cham mot cau: tra ve {dung, diem, trong_so, dap_an_trinh_bay, giai_thich, chi_tiet}. */
+function danhGia(traLoi, cau) {
+  var trongSo = TRONG_SO_MUC[cau.muc];
+  var kq = {
+    dung: false, diem: 0, trong_so: trongSo,
+    dap_an_trinh_bay: "", giai_thich: cau.giai_thich, chi_tiet: []
+  };
+  var i, lc;
+  if (cau.loai === "trac_nghiem") {
+    var chon = (traLoi === null || traLoi === undefined) ? "" : String(traLoi);
+    kq.dung = (chon !== "" && chon === cau.dap_an);
+    for (i = 0; i < cau.lua_chon.length; i += 1) {
+      lc = cau.lua_chon[i];
+      if (lc.k === cau.dap_an) { kq.dap_an_trinh_bay = lc.k + ". " + lc.n; }
+      kq.chi_tiet.push({
+        hang: lc.k, ten: lc.n,
+        dung: (lc.k === cau.dap_an),
+        da_chon: (lc.k === chon),
+        dau: (lc.k === cau.dap_an) ? "✓" : ((lc.k === chon) ? "✗" : "")
+      });
+    }
+  } else if (cau.loai === "dien_so") {
+    kq.dung = kiemTraDienSo(traLoi, cau);
+    kq.dap_an_trinh_bay = cau.dap_an + " " + cau.don_vi;
+    kq.chi_tiet.push({
+      hang: "Em nhập", ten: cau.dap_an + " " + cau.don_vi,
+      dung: kq.dung, da_chon: (traLoi === null || traLoi === undefined) ? "(bỏ trống)" : String(traLoi),
+      dau: kq.dung ? "✓" : "✗"
+    });
+  } else {
+    var boc = (traLoi && typeof traLoi === "object") ? traLoi : {};
+    var dungHet = true, okCount = 0, tongCho = cau.ghep.cho.length;
+    for (i = 0; i < tongCho; i += 1) {
+      var cho = cau.ghep.cho[i];
+      var miengIdCuaCho = null;
+      for (var tenMieng in boc) {
+        if (Object.prototype.hasOwnProperty.call(boc, tenMieng) && boc[tenMieng] === cho.id) { miengIdCuaCho = tenMieng; }
+      }
+      var tenMiengChon = "", tenMiengDung = "";
+      for (var m = 0; m < cau.ghep.mieng.length; m += 1) {
+        if (cau.ghep.mieng[m].id === miengIdCuaCho) { tenMiengChon = cau.ghep.mieng[m].ten; }
+        if (cau.ghep.mieng[m].id === cau.dap_an[cho.id]) { tenMiengDung = cau.ghep.mieng[m].ten; }
+      }
+      var dungCaiNay = (miengIdCuaCho !== null && cau.dap_an[cho.id] === miengIdCuaCho);
+      if (dungCaiNay) { okCount += 1; } else { dungHet = false; }
+      kq.chi_tiet.push({
+        hang: cho.ten,
+        ten: tenMiengChon === "" ? "(chưa ghép)" : tenMiengChon,
+        dung: dungCaiNay, da_chon: tenMiengDung, dau: dungCaiNay ? "✓" : "✗"
+      });
+    }
+    kq.dung = dungHet;
+    kq.dap_an_trinh_bay = okCount + "/" + tongCho + " cặp ghép đúng";
+  }
+  if (kq.dung) { kq.diem = trongSo; }
+  return kq;
+}
+
+/** Cong diem dat duoc toan luot. */
+function tongDiem(danhSachKetQua) {
+  var t = 0;
+  for (var i = 0; i < danhSachKetQua.length; i += 1) { t += danhSachKetQua[i].diem; }
+  return t;
+}
+
+/** Thong ke diem dat / diem toi da tung muc. */
+function tongHopTheoMuc(danhSachKetQua) {
+  var theoMuc = {}, kq, cau, m, i, j;
+  for (i = 0; i < danhSachKetQua.length; i += 1) {
+    kq = danhSachKetQua[i]; cau = kq.cau; m = cau.muc;
+    if (!theoMuc[m]) {
+      theoMuc[m] = { muc: m, ten: TEN_MUC[m], so_cau: 0, diem_dat: 0, diem_toi_da: 0, on_lai: cau.on_lai, sai: [] };
+    }
+    theoMuc[m].so_cau += 1;
+    theoMuc[m].diem_toi_da += TRONG_SO_MUC[m];
+    theoMuc[m].diem_dat += kq.diem;
+    if (!kq.dung) {
+      /* Lay chu de cua cau sai dau tien trong muc de goi y on lai trung dan */
+      if (theoMuc[m].sai.length === 0) { theoMuc[m].on_lai = cau.on_lai; }
+      theoMuc[m].sai.push(cau.id);
+    }
+  }
+  var ds = [];
+  for (j = 0; j < THU_TU_MUC.length; j += 1) {
+    m = THU_TU_MUC[j];
+    if (theoMuc[m]) {
+      theoMuc[m].phan_tram = phanTramDat(theoMuc[m].diem_dat, theoMuc[m].diem_toi_da);
+      ds.push(theoMuc[m]);
+    }
+  }
+  return ds;
+}
+
+/** Tinh tong diem toi da tu chinh ngan hang cau hoi. */
+function tinhTongDiemToiDa(danhSachCau) {
+  var t = 0;
+  for (var i = 0; i < danhSachCau.length; i += 1) { t += TRONG_SO_MUC[danhSachCau[i].muc]; }
+  return t;
+}
+TONG_DIEM_TOI_DA = tinhTongDiemToiDa(DANH_SACH_CAU_HOI);
+
+function phanTramDat(diemDat, diemToiDa) {
+  if (!diemToiDa) { return 0; }
+  return Math.round(diemDat / diemToiDa * 1000) / 10;
+}
+
+/** Viet so thap phan theo kieu Viet: 66,7 */
+function vietThapPhan(giaTri) {
+  return String(Math.round(giaTri * 10) / 10).replace(".", ",");
+}
+
+/** Muc mat nhieu diem nhat theo ti le; khong co muc nao mat diem thi tra ve null. */
+function mucKemNhat(theoMuc) {
+  var kemNhat = null, tiLeKemNhat = 0;
+  for (var i = 0; i < theoMuc.length; i += 1) {
+    var m = theoMuc[i];
+    if (!m.diem_toi_da) { continue; }
+    var tiLeMat = (m.diem_toi_da - m.diem_dat) / m.diem_toi_da;
+    if (tiLeMat > tiLeKemNhat) { tiLeKemNhat = tiLeMat; kemNhat = m; }
+  }
+  return kemNhat;
+}
+
+/** Goi y ca nhan hoa dua theo diem mat o tung muc. */
+function goiYCaNhanHoa(theoMuc, tongDiemDat) {
+  var ds = [];
+  var kem = mucKemNhat(theoMuc);
+  if (!kem) {
+    ds.push("✓ Không mất điểm ở mức nào — em nắm chắc cả bốn mức. Hãy giải thích lại cách làm cho bạn bên cạnh để củng cố.");
+    return ds;
+  }
+  ds.push("✗ Em mất <b>" + (kem.diem_toi_da - kem.diem_dat) + "/" + kem.diem_toi_da + " điểm ở mức " + kem.ten +
+    "</b> → ôn lại " + kem.on_lai + ".");
+  for (var j = 0; j < theoMuc.length; j += 1) {
+    var m2 = theoMuc[j];
+    if (m2 === kem || !m2.diem_toi_da) { continue; }
+    if (m2.diem_toi_da - m2.diem_dat > 0) {
+      ds.push("✗ Mức " + m2.ten + " cũng mất " + (m2.diem_toi_da - m2.diem_dat) + " điểm → xem lại " + m2.on_lai + ".");
+    }
+  }
+  var tong = phanTramDat(tongDiemDat, TONG_DIEM_TOI_DA);
+  var ketLuan;
+  if (tong >= 80) { ketLuan = "rất tốt, chuyển sang bản nâng cao."; }
+  else if (tong >= 50) { ketLuan = "làm lại đúng nhóm câu vừa sai rồi chơi lượt mới."; }
+  else { ketLuan = "học lại phần kiến thức nền trước, dùng kèm bản in dự phòng."; }
+  ds.push("→ Tổng " + tongDiemDat + "/" + TONG_DIEM_TOI_DA + " điểm (" + vietThapPhan(tong) + "%): " + ketLuan);
+  return ds;
+}
+
+/** Doi giay thanh MM:SS */
+function dinhDangThoiGian(tongGiay) {
+  var g = tongGiay < 0 ? 0 : tongGiay;
+  var phut = Math.floor(g / 60);
+  var giay = g % 60;
+  return (phut < 10 ? "0" + phut : String(phut)) + ":" + (giay < 10 ? "0" + giay : String(giay));
+}
+/* ================== HET LOGIC CHAM DIEM ================== */
+
+/* ==========================================================================
+   3. GIAO DIEN — chi chay sau khi DOM san sang
+   ========================================================================== */
+(function () {
+
+  var trang = {
+    thuTu: 0,
+    ketQua: [],
+    conGian: THOI_GIAN_LUOT,
+    dongHo: null,
+    daNop: false,
+    luaChon: null,
+    miengChon: null,
+    dangChay: false,
+    lyDoKet: ""
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  function showMan(id) {
+    var ds = ["man-mo-dau", "man-cau-hoi", "man-tong-ket"];
+    for (var i = 0; i < ds.length; i += 1) {
+      var node = el(ds[i]);
+      if (ds[i] === id) { node.classList.remove("an"); node.removeAttribute("aria-hidden"); }
+      else { node.classList.add("an"); node.setAttribute("aria-hidden", "true"); }
+    }
+  }
+
+  /* ---- Dong ho ---- */
+  function chayDongHo() {
+    if (trang.dongHo !== null || !trang.dangChay) { return; }
+    trang.dongHo = window.setInterval(nhipDongHo, 1000);
+  }
+  function dungDongHo() {
+    if (trang.dongHo !== null) { window.clearInterval(trang.dongHo); trang.dongHo = null; }
+  }
+  function veDongHo() {
+    var o = el("o-dong-ho");
+    var ss = dinhDangThoiGian(trang.conGian);
+    if (trang.conGian <= NGUONG_CANH_BAO) {
+      o.textContent = "⚠ Sắp hết: " + ss;
+      o.classList.add("canh-bao");
+      o.title = "Còn dưới 2 phút";
+    } else {
+      o.textContent = ss;
+      o.classList.remove("canh-bao");
+      o.title = "";
+    }
+  }
+  function nhipDongHo() {
+    if (trang.conGian > 0) {
+      trang.conGian -= 1;
+      veDongHo();
+      if (trang.conGian === NGUONG_CANH_BAO) { baoCao("Đồng hồ còn 2 phút. Em khẩn trương lên."); }
+      if (trang.conGian === 0) { ketThuc("Hết 15 phút — máy tự nộp những câu chưa làm."); }
+    }
+  }
+
+  function baoCao(thongBao) {
+    var o = el("o-phan-hoi");
+    if (trang.dangChay && !trang.daNop) {
+      o.classList.remove("an");
+      o.className = "phan-hoi";
+      o.innerHTML = "<p class=\"tieu-de\">" + thongBao + "</p>";
+    }
+  }
+
+  /* ---- Bang thanh lich (localStorage) ---- */
+  function hopLe(rec) {
+    return rec && typeof rec === "object" &&
+      typeof rec.diem_dat === "number" && typeof rec.diem_toi_da === "number" &&
+      typeof rec.ten === "string";
+  }
+  function docThanhTich() {
+    var ds = [];
+    try {
+      var tho = window.localStorage.getItem(KHO_LUU);
+      if (tho) {
+        var tach = JSON.parse(tho);
+        if (Object.prototype.toString.call(tach) === "[object Array]") {
+          for (var i = 0; i < tach.length; i += 1) { if (hopLe(tach[i])) { ds.push(tach[i]); } }
+        }
+      }
+    } catch (e) { ds = []; }
+    return ds.slice(0, 3);
+  }
+  function ghiThanhTich(moi) {
+    var ds = docThanhTich();
+    ds.unshift(moi);
+    ds = ds.slice(0, 3);
+    try { window.localStorage.setItem(KHO_LUU, JSON.stringify(ds)); } catch (e) { /* may chan ghi: bo qua, van cho choi tiep */ }
+    return ds;
+  }
+  function veBangThanhTich(idCha, ds) {
+    var cha = el(idCha);
+    if (!cha) { return; }
+    while (cha.firstChild) { cha.removeChild(cha.firstChild); }
+    if (!ds.length) {
+      var p = document.createElement("p");
+      p.className = "nho";
+      p.textContent = "Chưa có lượt chơi nào được lưu trên máy này.";
+      cha.appendChild(p);
+      return;
+    }
+    var bang = document.createElement("table");
+    var thead = document.createElement("thead");
+    var h = document.createElement("tr");
+    var tieuDe = ["Lượt", "Điểm", "Tỉ lệ", "Thời gian dùng", "Cần ôn nhất"];
+    for (var i = 0; i < tieuDe.length; i += 1) {
+      var th = document.createElement("th"); th.textContent = tieuDe[i]; h.appendChild(th);
+    }
+    thead.appendChild(h); bang.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    for (var j = 0; j < ds.length; j += 1) {
+      var r = ds[j];
+      var tr = document.createElement("tr");
+      var oC = [
+        dinhDangNgay(r.thoi_diem) + (j === 0 ? " (mới)" : ""),
+        r.diem_dat + "/" + r.diem_toi_da,
+        vietThapPhan(r.phan_tram) + "%",
+        dinhDangThoiGian(r.thoi_gian_dung),
+        r.ten
+      ];
+      for (var c = 0; c < oC.length; c += 1) {
+        var td = document.createElement("td"); td.textContent = oC[c]; tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    bang.appendChild(tbody);
+    var khung = document.createElement("div");
+    khung.className = "bang-khung";
+    khung.appendChild(bang);
+    cha.appendChild(khung);
+    var chu = document.createElement("p");
+    chu.className = "nho";
+    chu.textContent = "Lưu trên máy này (localStorage), tối đa 3 lượt gần nhất, không gửi đi đâu.";
+    cha.appendChild(chu);
+  }
+  function dinhDangNgay(ms) {
+    if (typeof ms !== "number" || ms !== ms) { return "—"; }
+    var d = new Date(ms);
+    function hai(n) { return (n < 10 ? "0" : "") + n; }
+    return hai(d.getDate()) + "/" + hai(d.getMonth() + 1) + " " + hai(d.getHours()) + ":" + hai(d.getMinutes());
+  }
+
+  /* ---- Ve cau hoi ---- */
+  function tenLoai(loai) {
+    if (loai === "trac_nghiem") { return "Trắc nghiệm bốn lựa chọn"; }
+    if (loai === "dien_so") { return "Điền đáp án số — cho phép sai số ±0,5"; }
+    return "Ghép cặp — bấm một mảnh ở dưới rồi bấm ô ở trên";
+  }
+
+  function veCauHoi() {
+    var cau = trang.danhSach[trang.thuTu];
+    trang.daNop = false;
+    trang.luaChon = (cau.loai === "ghep_cap") ? {} : null;
+    trang.miengChon = null;
+    chayDongHo();
+
+    el("o-van-de").textContent = "Câu " + (trang.thuTu + 1) + ". " + cau.cau_hoi;
+    el("o-nhan-cau").textContent = TEN_MUC[cau.muc] + " · " + TRONG_SO_MUC[cau.muc] + " điểm · " +
+      "Câu " + (trang.thuTu + 1) + "/" + trang.danhSach.length;
+    el("o-goi-y-dang").textContent = moTaDangCau(cau);
+    el("o-vach-tien-do").style.width = Math.round(trang.thuTu / trang.danhSach.length * 100) + "%";
+    el("o-tien-do").textContent = "Câu " + (trang.thuTu + 1) + "/" + trang.danhSach.length;
+
+    var ph = el("o-phan-hoi");
+    ph.className = "phan-hoi an";
+    while (ph.firstChild) { ph.removeChild(ph.firstChild); }
+    el("nut-sau").classList.add("an");
+    el("nut-nop").classList.remove("an");
+    el("nut-nop").disabled = false;
+
+    var vung = el("o-vung-tra-loi");
+    while (vung.firstChild) { vung.removeChild(vung.firstChild); }
+    if (cau.loai === "trac_nghiem") { veTracNghiem(vung, cau); }
+    else if (cau.loai === "dien_so") { veDienSo(vung, cau); }
+    else { veGhepCap(vung, cau); }
+    veDiem();
+  }
+
+  function moTaDangCau(cau) {
+    return tenLoai(cau.loai);
+  }
+
+  function veTracNghiem(vung, cau) {
+    var danhSach = document.createElement("div");
+    danhSach.className = "lua-chon-danh-sach";
+    for (var i = 0; i < cau.lua_chon.length; i += 1) {
+      (function (lc, thuTu) {
+        var nut = document.createElement("button");
+        nut.type = "button";
+        nut.className = "lua-chon";
+        nut.setAttribute("data-k", lc.k);
+        nut.setAttribute("aria-pressed", "false");
+        var dau = document.createElement("span");
+        dau.className = "dau";
+        dau.textContent = "";
+        var chu = document.createElement("span");
+        chu.className = "ch";
+        chu.textContent = lc.k;
+        var nd = document.createElement("span");
+        nd.className = "nd";
+        nd.textContent = lc.n + "  [" + (thuTu + 1) + "]";
+        nut.appendChild(chu); nut.appendChild(nd); nut.appendChild(dau);
+        nut.addEventListener("click", function () { chonPhuongAn(lc.k); });
+        danhSach.appendChild(nut);
+      })(cau.lua_chon[i], i);
+    }
+    vung.appendChild(danhSach);
+    window.setTimeout(function () {
+      var first = danhSach.querySelector(".lua-chon");
+      if (first) { first.focus(); }
+    }, 30);
+  }
+
+  function chonPhuongAn(k) {
+    if (trang.daNop) { return; }
+    trang.luaChon = k;
+    var nut = document.querySelectorAll("#o-vung-tra-loi .lua-chon");
+    for (var i = 0; i < nut.length; i += 1) {
+      var dc = nut[i].getAttribute("data-k") === k;
+      nut[i].classList.toggle("da-chon", dc);
+      nut[i].setAttribute("aria-pressed", dc ? "true" : "false");
+    }
+  }
+
+  function veDienSo(vung, cau) {
+    var hang = document.createElement("div");
+    hang.className = "o-dien-so";
+    var nhap = document.createElement("input");
+    nhap.type = "text";
+    nhap.id = "o-nhap-so";
+    nhap.setAttribute("inputmode", "decimal");
+    nhap.setAttribute("autocomplete", "off");
+    nhap.setAttribute("placeholder", "Đáp án của em");
+    nhap.setAttribute("aria-label", "Nhập đáp án dạng số, đơn vị " + cau.don_vi);
+    nhap.addEventListener("input", function () { trang.luaChon = nhap.value; });
+    var donVi = document.createElement("span");
+    donVi.className = "nho";
+    donVi.textContent = "đơn vị: " + cau.don_vi + " (máy chấp nhận sai số ±0,5)";
+    hang.appendChild(nhap); hang.appendChild(donVi);
+    vung.appendChild(hang);
+    window.setTimeout(function () { nhap.focus(); }, 30);
+  }
+
+  function veGhepCap(vung, cau) {
+    trang.luaChon = {};
+    var khung = document.createElement("div");
+    khung.className = "ghep-khung";
+    var danhSachCho = document.createElement("div");
+    danhSachCho.className = "ghep-danh-sach";
+    for (var i = 0; i < cau.ghep.cho.length; i += 1) {
+      (function (cho, thuTu) {
+        var hang = document.createElement("div");
+        hang.className = "ghep-hang";
+        var nhan = document.createElement("p");
+        nhan.className = "ghep-nhan";
+        nhan.textContent = (thuTu + 1) + ". " + cho.ten;
+        var o = document.createElement("button");
+        o.type = "button";
+        o.className = "ghep-o";
+        o.setAttribute("data-cho", cho.id);
+        o.setAttribute("aria-label", "Ô ghép cho: " + cho.ten);
+        o.textContent = "— còn trống —";
+        o.addEventListener("click", function () { ghepVaoCho(cho.id); });
+        hang.appendChild(nhan); hang.appendChild(o);
+        danhSachCho.appendChild(hang);
+      })(cau.ghep.cho[i], i);
+    }
+    var kho = document.createElement("div");
+    kho.className = "kho-mieng";
+    for (var m = 0; m < cau.ghep.mieng.length; m += 1) {
+      (function (mieng, thuTu) {
+        var nut = document.createElement("button");
+        nut.type = "button";
+        nut.className = "mieng";
+        nut.setAttribute("data-mieng", mieng.id);
+        nut.textContent = "[" + (thuTu + 1) + "] " + mieng.ten;
+        nut.addEventListener("click", function () { chonMieng(mieng.id); });
+        kho.appendChild(nut);
+      })(cau.ghep.mieng[m], m);
+    }
+    var nhanKho = document.createElement("p");
+    nhanKho.className = "nho";
+    nhanKho.textContent = "Mảnh ghép (bấm để chọn, bấm lại để bỏ chọn):";
+    khung.appendChild(danhSachCho);
+    khung.appendChild(nhanKho);
+    khung.appendChild(kho);
+    vung.appendChild(khung);
+  }
+
+  function chonMieng(id) {
+    if (trang.daNop) { return; }
+    var cau = trang.danhSach[trang.thuTu];
+    if (trang.luaChon && trang.luaChon[id]) {
+      /* Bam lai manh da nam trong o: nho manh len lai de di chuyen */
+      delete trang.luaChon[id];
+      trang.miengChon = id;
+      veLaiMieng(cau);
+      return;
+    }
+    trang.miengChon = (trang.miengChon === id) ? null : id;
+    veLaiMieng(cau);
+  }
+
+  function ghepVaoCho(choId) {
+    if (trang.daNop) { return; }
+    var cau = trang.danhSach[trang.thuTu];
+    var miengDangO = null, t;
+    for (t in trang.luaChon) {
+      if (Object.prototype.hasOwnProperty.call(trang.luaChon, t) && trang.luaChon[t] === choId) { miengDangO = t; }
+    }
+    if (!trang.miengChon) {
+      /* Bam vao o da lap khi chua chon manh: tra manh ve kho */
+      if (miengDangO) { delete trang.luaChon[miengDangO]; veLaiMieng(cau); }
+      return;
+    }
+    var miengId = trang.miengChon;
+    if (miengDangO && miengDangO !== miengId) { delete trang.luaChon[miengDangO]; }
+    if (trang.luaChon[miengId]) { delete trang.luaChon[miengId]; }
+    trang.luaChon[miengId] = choId;
+    trang.miengChon = null;
+    veLaiMieng(cau);
+  }
+
+  function veLaiMieng(cau) {
+    var tenCuaMieng = {};
+    for (var i = 0; i < cau.ghep.mieng.length; i += 1) { tenCuaMieng[cau.ghep.mieng[i].id] = cau.ghep.mieng[i].ten; }
+    var daGhepVao = {};
+    for (var t in trang.luaChon) {
+      if (Object.prototype.hasOwnProperty.call(trang.luaChon, t) && trang.luaChon[t]) { daGhepVao[trang.luaChon[t]] = t; }
+    }
+    var o = document.querySelectorAll("#o-vung-tra-loi .ghep-o");
+    for (var c = 0; c < o.length; c += 1) {
+      var choId = o[c].getAttribute("data-cho");
+      var miengId = daGhepVao[choId];
+      if (miengId) {
+        o[c].textContent = "✓ " + tenCuaMieng[miengId];
+        o[c].classList.add("co-v");
+      } else {
+        o[c].textContent = "— còn trống —";
+        o[c].classList.remove("co-v");
+      }
+    }
+    var miengNut = document.querySelectorAll("#o-vung-tra-loi .mieng");
+    for (var m = 0; m < miengNut.length; m += 1) {
+      var id = miengNut[m].getAttribute("data-mieng");
+      var daO = false;
+      for (var t2 in daGhepVao) { if (Object.prototype.hasOwnProperty.call(daGhepVao, t2) && daGhepVao[t2] === id) { daO = true; } }
+      miengNut[m].classList.toggle("da-dung", daO);
+      miengNut[m].classList.toggle("da-chon", trang.miengChon === id);
+      miengNut[m].setAttribute("aria-pressed", trang.miengChon === id ? "true" : "false");
+    }
+  }
+
+  /* ---- nop bai ---- */
+  function nopBai() {
+    if (trang.daNop || !trang.dangChay) { return; }
+    var cau = trang.danhSach[trang.thuTu];
+    var daTraLoi = false, i;
+    if (cau.loai === "trac_nghiem") { daTraLoi = !!trang.luaChon; }
+    else if (cau.loai === "dien_so") { daTraLoi = String(trang.luaChon || "").trim() !== ""; }
+    else {
+      for (i = 0; i < cau.ghep.cho.length; i += 1) {
+        var choId = cau.ghep.cho[i].id, gan = false;
+        for (var t in trang.luaChon) {
+          if (Object.prototype.hasOwnProperty.call(trang.luaChon, t) && trang.luaChon[t] === choId) { gan = true; }
+        }
+        if (gan) { daTraLoi = true; }
+      }
+    }
+    if (!daTraLoi) {
+      baoCao("Em chọn đáp án trước đã (bấm phím 1–4 hoặc chạm vào đáp án), rồi bấm Enter.");
+      return;
+    }
+    var kq = danhGia(trang.luaChon, cau);
+    trang.daNop = true;
+    dungDongHo(); /* tam dung khi chuyen cau */
+    trang.ketQua.push({ cau: cau, tra_loi: trang.luaChon, dung: kq.dung, diem: kq.diem, chi_tiet: kq.chi_tiet });
+    if (cau.loai !== "ghep_cap") {
+      var nut = document.querySelectorAll("#o-vung-tra-loi .lua-chon");
+      for (i = 0; i < nut.length; i += 1) {
+        var k = nut[i].getAttribute("data-k");
+        nut[i].disabled = true;
+        if (k === cau.dap_an) { nut[i].classList.add("dap-dung"); nut[i].querySelector(".dau").textContent = "✓"; }
+        else if (k === trang.luaChon) { nut[i].classList.add("dap-sai"); nut[i].querySelector(".dau").textContent = "✗"; }
+      }
+    } else {
+      var o = document.querySelectorAll("#o-vung-tra-loi .ghep-o");
+      for (i = 0; i < o.length; i += 1) {
+        o[i].disabled = true;
+        var chiTiet = kq.chi_tiet[i];
+        o[i].classList.add(chiTiet && chiTiet.dung ? "dung" : "sai");
+      }
+    }
+    el("nut-nop").classList.add("an");
+    var nutSau = el("nut-sau");
+    nutSau.classList.remove("an");
+    nutSau.textContent = (trang.thuTu + 1 >= trang.danhSach.length) ? "Xem tổng kết (Space)" : "Câu sau (Space)";
+    vePhanHoi(cau, kq);
+    veDiem();
+    el("o-vach-tien-do").style.width = Math.round((trang.thuTu + 1) / trang.danhSach.length * 100) + "%";
+  }
+
+  function vePhanHoi(cau, kq) {
+    var ph = el("o-phan-hoi");
+    ph.className = "phan-hoi " + (kq.dung ? "dung" : "sai");
+    while (ph.firstChild) { ph.removeChild(ph.firstChild); }
+    var td = document.createElement("p");
+    td.className = "tieu-de";
+    td.textContent = (kq.dung ? "✓ CHÍNH XÁC — " : "✗ CHƯA ĐÚNG — ") +
+      TEN_MUC[cau.muc] + ", " + (kq.dung ? "+" + kq.diem + " điểm" : "0 điểm (mức này " + kq.trong_so + " điểm/câu)");
+    ph.appendChild(td);
+
+    var da = document.createElement("p");
+    da.textContent = "Đáp án đúng: " + kq.dap_an_trinh_bay;
+    ph.appendChild(da);
+
+    if (kq.chi_tiet.length && cau.loai !== "trac_nghiem") {
+      var ds = document.createElement("ul");
+      for (var i = 0; i < kq.chi_tiet.length; i += 1) {
+        var c = kq.chi_tiet[i];
+        var li = document.createElement("li");
+        li.textContent = (c.dung ? "✓ " : "✗ ") + c.hang + " → " + (c.dung ? c.ten : "em ghép “" + c.ten + "”, đúng phải là “" + c.da_chon + "”");
+        if (cau.loai === "dien_so") {
+          li.textContent = (c.dung ? "✓ " : "✗ ") + "Em nhập: " + c.da_chon + " · Đáp án: " + c.ten;
+        }
+        ds.appendChild(li);
+      }
+      ph.appendChild(ds);
+    }
+
+    var gt = document.createElement("p");
+    gt.className = "giai-thich";
+    gt.innerHTML = "<b>Vì sao sai:</b> " + kq.giai_thich;
+    ph.appendChild(gt);
+  }
+
+  function veDiem() {
+    el("o-diem").textContent = "Điểm: " + tongDiem(trang.ketQua) + "/" + TONG_DIEM_TOI_DA;
+  }
+
+  function cauSau() {
+    if (!trang.daNop) { return; }
+    if (trang.thuTu + 1 >= trang.danhSach.length) {
+      ketThuc("Em đã làm hết " + trang.danhSach.length + " câu.");
+    } else {
+      trang.thuTu += 1;
+      veCauHoi();
+    }
+  }
+
+  /* ---- bat dau / ket thuc ---- */
+  function batDauVong(danhSach) {
+    dungDongHo();
+    trang.danhSach = danhSach.slice(0);
+    trang.thuTu = 0;
+    trang.ketQua = [];
+    trang.conGian = THOI_GIAN_LUOT;
+    trang.dangChay = true;
+    trang.lyDoKet = "";
+    trang.daNop = false;
+    el("o-diem").classList.remove("canh-bao");
+    veDongHo();
+    showMan("man-cau-hoi");
+    veCauHoi();
+  }
+
+  function ketThuc(lyDo) {
+    if (!trang.dangChay) { return; }
+    trang.dangChay = false;
+    trang.lyDoKet = lyDo || "";
+    dungDongHo();
+    /* Cau chua nop duoc tinh 0 diem */
+    for (var i = 0; i < trang.danhSach.length; i += 1) {
+      var cau = trang.danhSach[i];
+      if (!daCo(trang.ketQua, cau)) {
+        trang.ketQua.push({ cau: cau, tra_loi: null, dung: false, diem: 0, chi_tiet: [] });
+      }
+    }
+    var diemDat = tongDiem(trang.ketQua);
+    var theoMuc = tongHopTheoMuc(trang.ketQua);
+    var dungCau = 0;
+    for (var j = 0; j < trang.ketQua.length; j += 1) { if (trang.ketQua[j].dung) { dungCau += 1; } }
+    var kem = mucKemNhat(theoMuc);
+    var rec = {
+      thoi_diem: Date.now(),
+      diem_dat: diemDat,
+      diem_toi_da: TONG_DIEM_TOI_DA,
+      phan_tram: phanTramDat(diemDat, TONG_DIEM_TOI_DA),
+      thoi_gian_dung: THOI_GIAN_LUOT - trang.conGian,
+      so_cau_dung: dungCau,
+      ly_do: lyDo || "",
+      ten: kem ? kem.ten : "Không mất điểm"
+    };
+    var ds = ghiThanhTich(rec);
+    veTongKet(rec, theoMuc, dungCau);
+    veBangThanhTich("bang-thanh-tich-dau", ds);
+    veBangThanhTich("bang-thanh-tich-cuoi", ds);
+    showMan("man-tong-ket");
+    window.requestAnimationFrame(function () { veBieuDo(trang.danhSach, theoMuc); });
+  }
+
+  function daCo(ds, cau) {
+    for (var i = 0; i < ds.length; i += 1) { if (ds[i].cau.id === cau.id) { return true; } }
+    return false;
+  }
+
+  function veTongKet(rec, theoMuc, dungCau) {
+    el("o-tong-ket-tieu-de").textContent = "Tổng kết lượt chơi";
+    el("o-diem-cuoi").textContent = rec.diem_dat + "/" + rec.diem_toi_da + " điểm (" + vietThapPhan(rec.phan_tram) + "%)";
+    el("o-thoi-gian-dung").textContent = "Đúng " + dungCau + "/" + trang.danhSach.length + " câu · " +
+      "Thời gian dùng " + dinhDangThoiGian(rec.thoi_gian_dung) + " · Còn lại " + dinhDangThoiGian(THOI_GIAN_LUOT - rec.thoi_gian_dung) +
+      (rec.ly_do ? " · " + rec.ly_do : "");
+    var cha = el("o-luothe-muc");
+    while (cha.firstChild) { cha.removeChild(cha.firstChild); }
+    for (var i = 0; i < theoMuc.length; i += 1) {
+      var m = theoMuc[i];
+      var o = document.createElement("div");
+      o.className = "ngo-sao";
+      var b = document.createElement("b");
+      b.textContent = m.ten + ": " + m.diem_dat + "/" + m.diem_toi_da + " điểm (" + vietThapPhan(m.phan_tram) + "%)";
+      o.appendChild(b);
+      var cot = document.createElement("div");
+      cot.className = "cot-nho";
+      var vach = document.createElement("i");
+      vach.style.width = Math.max(0, Math.min(100, m.phan_tram)) + "%";
+      cot.appendChild(vach);
+      o.appendChild(cot);
+      var nho = document.createElement("span");
+      nho.className = "nho";
+      nho.textContent = m.so_cau + " câu, đúng " + (m.so_cau - m.sai.length) + " câu";
+      o.appendChild(nho);
+      cha.appendChild(o);
+    }
+    var g = el("o-goi-y");
+    while (g.firstChild) { g.removeChild(g.firstChild); }
+    var ds = goiYCaNhanHoa(theoMuc, rec.diem_dat);
+    for (var j = 0; j < ds.length; j += 1) {
+      var p = document.createElement("p");
+      p.className = "nho";
+      p.innerHTML = ds[j];
+      g.appendChild(p);
+    }
+  }
+
+  /* ---- Bieu do cot ve bang canvas that ---- */
+  function veBieuDo(danhSach, theoMuc) {
+    var canvas = el("o-bieu-do");
+    if (!canvas || !canvas.getContext) { return; }
+    var ctx = canvas.getContext("2d");
+    if (!ctx) { return; }
+    var bao = canvas.getBoundingClientRect();
+    var rong = Math.max(160, Math.round(bao.width || canvas.clientWidth || 320));
+    var cao = Math.max(150, Math.round(bao.height || 200));
+    var tiLe = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rong * tiLe);
+    canvas.height = Math.round(cao * tiLe);
+    ctx.setTransform(tiLe, 0, 0, tiLe, 0, 0);
+    ctx.clearRect(0, 0, rong, cao);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, rong, cao);
+
+    var trai = 30, phai = rong - 8, tren = 12, duoi = cao - 34;
+    var khuVuc = phai - trai, chieuCao = duoi - tren;
+    var giaTriLonNhat = 0;
+    for (var i = 0; i < theoMuc.length; i += 1) {
+      if (theoMuc[i].diem_toi_da > giaTriLonNhat) { giaTriLonNhat = theoMuc[i].diem_toi_da; }
+    }
+    if (giaTriLonNhat <= 0) { giaTriLonNhat = 1; }
+
+    /* duong luoi + truc */
+    ctx.strokeStyle = "#dde5f0";
+    ctx.lineWidth = 1;
+    ctx.font = "11px -apple-system, Segoe UI, Arial, sans-serif";
+    ctx.fillStyle = "#3c4c66";
+    ctx.textAlign = "left";
+    var buoc = Math.max(1, Math.ceil(giaTriLonNhat / 4));
+    for (var g = 0; g <= giaTriLonNhat; g += buoc) {
+      var y = duoi - (g / giaTriLonNhat) * chieuCao;
+      ctx.beginPath(); ctx.moveTo(trai, y); ctx.lineTo(phai, y); ctx.stroke();
+      ctx.fillText(String(g), 4, y - 3);
+    }
+    ctx.strokeStyle = "#12233c";
+    ctx.beginPath(); ctx.moveTo(trai, tren); ctx.lineTo(trai, duoi); ctx.lineTo(phai, duoi); ctx.stroke();
+
+    /* cot */
+    var n = theoMuc.length || 1;
+    var ken = Math.max(6, khuVuc * 0.06);
+    var beRong = (khuVuc - ken * (n + 1)) / n;
+    var mauDat = ["#12457b", "#1c6ea4", "#2f8f5b", "#8b5cf6"];
+    for (var c = 0; c < n; c += 1) {
+      var m = theoMuc[c];
+      var x = trai + ken + c * (beRong + ken);
+      var caoToiDa = (m.diem_toi_da / giaTriLonNhat) * chieuCao;
+      var caoDat = (m.diem_dat / giaTriLonNhat) * chieuCao;
+      ctx.fillStyle = "#e6eef8";
+      ctx.fillRect(x, duoi - caoToiDa, beRong, caoToiDa);
+      ctx.fillStyle = mauDat[c % mauDat.length];
+      ctx.fillRect(x, duoi - caoDat, beRong, caoDat);
+      ctx.strokeStyle = "#12233c";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + .5, duoi - caoToiDa + .5, beRong - 1, caoToiDa - 1);
+      ctx.fillStyle = "#12233c";
+      ctx.textAlign = "center";
+      var tenNgan = m.ten.split(" ");
+      ctx.fillText(tenNgan[0] + (tenNgan[1] ? " " + tenNgan[1] : ""), x + beRong / 2, duoi + 14);
+      ctx.fillText(m.diem_dat + "/" + m.diem_toi_da, x + beRong / 2, duoi + 27);
+    }
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#3c4c66";
+    ctx.fillText("Điểm đạt (màu) / điểm tối đa (nền nhạt)", trai, cao - 4);
+  }
+
+  /* ---- Phim ---- */
+  function xuLyPhim(e) {
+    var key = e.key;
+    var laInput = e.target && e.target.tagName === "INPUT";
+    if (laInput) {
+      if (key === "Enter") { e.preventDefault(); nopBai(); }
+      return;
+    }
+    if (!el("man-cau-hoi").classList.contains("an")) {
+      if (key === "1" || key === "2" || key === "3" || key === "4") {
+        var cau = trang.danhSach[trang.thuTu];
+        var so = Number(key) - 1;
+        if (cau.loai === "trac_nghiem") {
+          if (cau.lua_chon[so]) { e.preventDefault(); chonPhuongAn(cau.lua_chon[so].k); }
+        } else if (cau.loai === "ghep_cap") {
+          if (cau.ghep.mieng[so]) { e.preventDefault(); chonMieng(cau.ghep.mieng[so].id); }
+        }
+        return;
+      }
+      if (key === "Enter") { e.preventDefault(); if (trang.daNop) { cauSau(); } else { nopBai(); } return; }
+      if (key === " " || key === "Spacebar") {
+        if (trang.daNop) { e.preventDefault(); cauSau(); }
+        return;
+      }
+    }
+    if (key === "Enter" && !el("man-tong-ket").classList.contains("an")) { e.preventDefault(); batDauVong(DANH_SACH_CAU_HOI); }
+  }
+
+  /* ---- Khoi dong ---- */
+  function khoiDong() {
+    veDongHo();
+    veDiem();
+    var ds = docThanhTich();
+    veBangThanhTich("bang-thanh-tich-dau", ds);
+    veBangThanhTich("bang-thanh-tich-cuoi", ds);
+    el("nut-bat-dau").addEventListener("click", function () { batDauVong(DANH_SACH_CAU_HOI); });
+    el("nut-nop").addEventListener("click", nopBai);
+    el("nut-sau").addEventListener("click", cauSau);
+    el("nut-dut-diem").addEventListener("click", function () {
+      ketThuc(trang.daNop ? "Em dừng lại ở câu " + (trang.thuTu + 1) + "." : "Em dừng ở câu " + (trang.thuTu + 1) + " khi chưa nộp.");
+    });
+    el("nut-choi-lai-tren").addEventListener("click", resetSach);
+    el("nut-choi-lai-duoi").addEventListener("click", resetSach);
+    el("nut-ve-trang-chu").addEventListener("click", function () {
+      resetSach();
+      showMan("man-mo-dau");
+    });
+    document.addEventListener("keydown", xuLyPhim);
+    window.addEventListener("resize", function () {
+      if (!el("man-tong-ket").classList.contains("an") && trang.danhSach) {
+        veBieuDo(trang.danhSach, tongHopTheoMuc(trang.ketQua));
+      }
+    });
+  }
+
+  /** Choi lai: reset sach mot luot choi, giu lai thanh lich da luu. */
+  function resetSach() {
+    dungDongHo();
+    trang.danhSach = DANH_SACH_CAU_HOI.slice(0);
+    trang.thuTu = 0;
+    trang.ketQua = [];
+    trang.conGian = THOI_GIAN_LUOT;
+    trang.daNop = false;
+    trang.luaChon = null;
+    trang.miengChon = null;
+    trang.dangChay = true;
+    var ph = el("o-phan-hoi");
+    ph.className = "phan-hoi an";
+    while (ph.firstChild) { ph.removeChild(ph.firstChild); }
+    el("o-vach-tien-do").style.width = "0%";
+    veDongHo();
+    veDiem();
+    showMan("man-cau-hoi");
+    veCauHoi();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { trang.danhSach = DANH_SACH_CAU_HOI.slice(0); khoiDong(); });
+  } else {
+    trang.danhSach = DANH_SACH_CAU_HOI.slice(0);
+    khoiDong();
+  }
+})();
+</script>
+</body>
+</html>

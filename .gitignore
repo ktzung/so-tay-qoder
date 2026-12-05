@@ -1,0 +1,8 @@
+# Rác hệ điều hành / trình duyệt
+.DS_Store
+Thumbs.db
+
+# Hồ sơ cá nhân giáo viên — KHÔNG đẩy lên GitHub
+Thu_Ky_So_Toan_Nang/
+00_Ho_So_Ca_Nhan_Giao_Vien/
+.env
